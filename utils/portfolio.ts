@@ -20,6 +20,7 @@ export const stackGroupItems = [
 ] as const
 
 export const experienceStacks = {
+  locaweb: ['TypeScript', 'Vue 3', 'Nuxt 4', 'Directus', 'PostgreSQL', 'Tailwind', 'Vitest', 'Playwright', 'GA4'],
   greenn: ['PHP', 'Laravel', 'Vue.js', 'Nuxt', 'Pinia', 'MySQL', 'RabbitMQ', 'Redis', 'Datadog', 'Pest', 'Playwright'],
   tray: ['PHP', 'Laravel', 'Vue.js', 'JavaScript', 'MySQL', 'New Relic'],
   desk360: ['PHP', 'Laravel', 'Vue.js', 'JavaScript', 'MySQL', 'JSON:API'],
@@ -27,6 +28,7 @@ export const experienceStacks = {
 } as const
 
 export const companyLinks = {
+  locaweb: 'https://www.linkedin.com/company/87labs/',
   greenn: 'https://www.linkedin.com/company/greenn-oficial/',
   tray: 'https://www.linkedin.com/company/tray/',
   desk360: 'https://www.linkedin.com/company/locaweb/',
@@ -34,6 +36,12 @@ export const companyLinks = {
 } as const
 
 export const experienceMedia = {
+  locaweb: {
+    site: 'https://www.locaweb.com.br/',
+    host: 'locaweb.com.br',
+    shot: '/images/experience/locaweb-lg.webp',
+    shotSmall: '/images/experience/locaweb-sm.webp',
+  },
   greenn: {
     site: 'https://greenn.com.br/',
     host: 'greenn.com.br',
