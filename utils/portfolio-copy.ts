@@ -162,6 +162,7 @@ export type PortfolioCopy = {
 }
 
 const sharedJobs = {
+  locaweb: { id: 'locaweb', company: 'Locaweb', stack: experienceStacks.locaweb, linkedin: companyLinks.locaweb, site: experienceMedia.locaweb.site, host: experienceMedia.locaweb.host, shot: experienceMedia.locaweb.shot, shotSmall: experienceMedia.locaweb.shotSmall },
   greenn: { id: 'greenn', company: 'Greenn', stack: experienceStacks.greenn, linkedin: companyLinks.greenn, site: experienceMedia.greenn.site, host: experienceMedia.greenn.host, shot: experienceMedia.greenn.shot, shotSmall: experienceMedia.greenn.shotSmall },
   tray: { id: 'tray', company: 'Tray', stack: experienceStacks.tray, linkedin: companyLinks.tray, site: experienceMedia.tray.site, host: experienceMedia.tray.host, shot: experienceMedia.tray.shot, shotSmall: experienceMedia.tray.shotSmall },
   desk360: { id: 'desk360', company: 'Desk360', stack: experienceStacks.desk360, linkedin: companyLinks.desk360, site: experienceMedia.desk360.site, host: experienceMedia.desk360.host, shot: experienceMedia.desk360.shot, shotSmall: experienceMedia.desk360.shotSmall },
@@ -226,12 +227,48 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     experience: {
       label: 'Experiência',
       title: 'Onde transformei desafios em resultados.',
-      intro: ['De plataformas de e-commerce e atendimento a pagamentos e produtos digitais, cada experiência mostra o problema, a causa e o resultado: telas financeiras mais rápidas, filas normalizadas e legados modernizados sem parar a operação.'],
+      intro: ['Do novo site da Locaweb a e-commerce, atendimento, pagamentos e produtos digitais, cada experiência mostra o problema, a causa e o resultado: telas financeiras mais rápidas, filas normalizadas e legados modernizados sem parar a operação.'],
       challengeLabel: 'Desafio',
       impactLabel: 'Resultados',
       readMore: 'Ler mais',
       readLess: 'Ler menos',
       jobs: [
+        {
+          ...sharedJobs.locaweb,
+          domain: 'via 87 Labs · Novo site',
+          challenge: 'Novo site da Locaweb com Directus como CMS headless e Nuxt 4 com SSR, migrando páginas do legado em PHP. Atuo pela 87 Labs no time de Canais Digitais: 15 entregas em 7 semanas, apoiadas por Claude Code, OpenCode e MCPs, sempre com revisão humana.',
+          siteLabel: 'Site da Locaweb',
+          shotAlt: 'Logos da Locaweb e da 87 Labs',
+          role: 'Desenvolvedor Full Stack',
+          period: 'out. 2026 — o momento',
+          linkedinLabel: 'LinkedIn da 87 Labs',
+          stories: [
+            {
+              id: 'pages',
+              value: '4',
+              unit: 'páginas sem deploy',
+              title: 'Páginas de produto e preços',
+              detail: 'Tirei do legado as páginas de Revenda de Hospedagem, Hospedagem WordPress e Backup e montei a página de preços de Cloud, em blocos do Directus fiéis ao Figma em 4 breakpoints. Marketing e produto passaram a mudar texto, imagem e preço sem deploy.',
+            },
+            {
+              id: 'checkout',
+              value: '7',
+              unit: 'fichas sem regressão',
+              title: 'Ficha de Hospedagem Dedicada',
+              detail: 'Entreguei a ficha de contratação reaproveitando disco, domínio, e-mail e resumo de outras 7 fichas, sem regressão nelas. O cliente monta a compra inteira em uma tela, com o total recalculado na hora.',
+            },
+            {
+              id: 'pricing',
+              title: 'Preços por periodicidade',
+              detail: 'Deixei preços e rótulos coerentes do card ao checkout ao tornar as tabelas de comparação e os cards dinâmicos por periodicidade. Incluí tabelas de Windows Server e SQL Server e a quantidade no SSL, e hoje levo o parcelamento ao resumo da compra.',
+            },
+            {
+              id: 'sitemap',
+              title: 'Mapa do Site e GA4',
+              detail: 'Automatizei o Mapa do Site a partir das páginas publicadas no CMS (9 categorias, 2 níveis, HTML semântico), sem mudança de código a cada página nova. Habilitei a medição de funil por campanha com tagueamento GA4/GTM.',
+            },
+          ],
+        },
         {
           ...sharedJobs.greenn,
           domain: 'Plataforma de vendas digitais',
@@ -490,12 +527,48 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     experience: {
       label: 'Experience',
       title: 'Where I turned challenges into results.',
-      intro: ['From e-commerce and support platforms to payments and digital products, each role shows the problem, the cause, and the result: faster financial screens, normalized queues, and legacy modernized without stopping operations.'],
+      intro: ['From the new Locaweb website to e-commerce, support, payments and digital products, each role shows the problem, the cause, and the result: faster financial screens, normalized queues, and legacy modernized without stopping operations.'],
       challengeLabel: 'Challenge',
       impactLabel: 'Results',
       readMore: 'Read more',
       readLess: 'Read less',
       jobs: [
+        {
+          ...sharedJobs.locaweb,
+          domain: 'via 87 Labs · New website',
+          challenge: 'New Locaweb website with Directus as a headless CMS and Nuxt 4 with SSR, migrating pages from the PHP legacy. I work through 87 Labs on the Digital Channels team: 15 deliveries in 7 weeks, supported by Claude Code, OpenCode and MCPs, always with human review.',
+          siteLabel: 'Locaweb website',
+          shotAlt: 'Locaweb and 87 Labs logos',
+          role: 'Full Stack Developer',
+          period: 'Oct 2026 — present',
+          linkedinLabel: '87 Labs on LinkedIn',
+          stories: [
+            {
+              id: 'pages',
+              value: '4',
+              unit: 'pages, no deploy',
+              title: 'Product and pricing pages',
+              detail: 'Moved the Hosting Reseller, WordPress Hosting and Backup pages off the legacy site and built the Cloud pricing page, as Directus blocks matching Figma at 4 breakpoints. Marketing and product now change copy, images and prices without a deploy.',
+            },
+            {
+              id: 'checkout',
+              value: '7',
+              unit: 'sheets, no regressions',
+              title: 'Dedicated Hosting order sheet',
+              detail: 'Delivered the order sheet by reusing disk, domain, email and summary components from 7 other sheets, with no regressions in them. Customers build the whole purchase on one screen, with the total recalculated instantly.',
+            },
+            {
+              id: 'pricing',
+              title: 'Pricing by billing cycle',
+              detail: 'Made prices and labels consistent from card to checkout by making comparison tables and pricing cards dynamic per billing cycle. Added Windows Server and SQL Server tables and SSL quantity, and I am now bringing installments to the order summary.',
+            },
+            {
+              id: 'sitemap',
+              title: 'Sitemap and GA4',
+              detail: 'Automated the sitemap from pages published in the CMS (9 categories, 2 levels, semantic HTML), with no code change for each new page. Enabled per-campaign funnel tracking with GA4/GTM tagging.',
+            },
+          ],
+        },
         {
           ...sharedJobs.greenn,
           domain: 'Digital sales platform',
@@ -754,12 +827,48 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     experience: {
       label: 'Experiencia',
       title: 'Donde convertí desafíos en resultados.',
-      intro: ['De plataformas de e-commerce y atención a pagos y productos digitales, cada experiencia muestra el problema, la causa y el resultado: pantallas financieras más rápidas, colas normalizadas y legados modernizados sin detener la operación.'],
+      intro: ['Del nuevo sitio de Locaweb a e-commerce, atención, pagos y productos digitales, cada experiencia muestra el problema, la causa y el resultado: pantallas financieras más rápidas, colas normalizadas y legados modernizados sin detener la operación.'],
       challengeLabel: 'Desafío',
       impactLabel: 'Resultados',
       readMore: 'Leer más',
       readLess: 'Leer menos',
       jobs: [
+        {
+          ...sharedJobs.locaweb,
+          domain: 'vía 87 Labs · Nuevo sitio',
+          challenge: 'Nuevo sitio de Locaweb con Directus como CMS headless y Nuxt 4 con SSR, migrando páginas del legado en PHP. Trabajo por 87 Labs en el equipo de Canales Digitales: 15 entregas en 7 semanas, apoyadas por Claude Code, OpenCode y MCPs, siempre con revisión humana.',
+          siteLabel: 'Sitio de Locaweb',
+          shotAlt: 'Logos de Locaweb y 87 Labs',
+          role: 'Desarrollador Full Stack',
+          period: 'oct. 2026 — actualidad',
+          linkedinLabel: 'LinkedIn de 87 Labs',
+          stories: [
+            {
+              id: 'pages',
+              value: '4',
+              unit: 'páginas sin deploy',
+              title: 'Páginas de producto y precios',
+              detail: 'Saqué del legado las páginas de Reventa de Hosting, Hosting WordPress y Backup y armé la página de precios de Cloud, en bloques de Directus fieles a Figma en 4 breakpoints. Marketing y producto cambian texto, imagen y precio sin deploy.',
+            },
+            {
+              id: 'checkout',
+              value: '7',
+              unit: 'fichas sin regresión',
+              title: 'Ficha de Hosting Dedicado',
+              detail: 'Entregué la ficha de contratación reutilizando disco, dominio, correo y resumen de otras 7 fichas, sin regresiones en ellas. El cliente arma toda la compra en una pantalla, con el total recalculado al instante.',
+            },
+            {
+              id: 'pricing',
+              title: 'Precios por periodicidad',
+              detail: 'Dejé precios y etiquetas coherentes de la tarjeta al checkout al volver dinámicas por periodicidad las tablas comparativas y las tarjetas. Sumé tablas de Windows Server y SQL Server y la cantidad en SSL, y hoy llevo las cuotas al resumen de compra.',
+            },
+            {
+              id: 'sitemap',
+              title: 'Mapa del sitio y GA4',
+              detail: 'Automaticé el mapa del sitio a partir de las páginas publicadas en el CMS (9 categorías, 2 niveles, HTML semántico), sin cambios de código por cada página nueva. Habilité la medición del embudo por campaña con etiquetado GA4/GTM.',
+            },
+          ],
+        },
         {
           ...sharedJobs.greenn,
           domain: 'Plataforma de ventas digitales',
