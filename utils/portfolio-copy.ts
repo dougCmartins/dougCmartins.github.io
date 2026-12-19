@@ -110,6 +110,8 @@ export type PortfolioCopy = {
     groups: readonly string[]
     observability: string
     aiTools: readonly string[]
+    coreLabel: string
+    workedLabel: string
   }
   education: {
     label: string
@@ -405,6 +407,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Linguagens e frameworks', 'Dados e infraestrutura', 'Práticas e ferramentas'],
       observability: 'Observabilidade',
       aiTools: ['IA generativa', 'Engenharia de prompts'],
+      coreLabel: 'Domino e uso no dia a dia',
+      workedLabel: 'Já entreguei projetos com',
     },
     education: {
       label: 'Formação',
@@ -712,6 +716,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Languages & frameworks', 'Data & infrastructure', 'Practices & tools'],
       observability: 'Observability',
       aiTools: ['Generative AI', 'Prompt engineering'],
+      coreLabel: 'Daily drivers I master',
+      workedLabel: 'Shipped projects with',
     },
     education: {
       label: 'Education',
@@ -1019,6 +1025,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Lenguajes y frameworks', 'Datos e infraestructura', 'Prácticas y herramientas'],
       observability: 'Observabilidad',
       aiTools: ['IA generativa', 'Ingeniería de prompts'],
+      coreLabel: 'Domino y uso a diario',
+      workedLabel: 'Ya entregué proyectos con',
     },
     education: {
       label: 'Formación',

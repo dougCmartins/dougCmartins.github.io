@@ -93,6 +93,13 @@
         title-id="stack-title"
         :intro="copy.stack.intro.join(' ')"
       />
+    </div>
+    <!-- Layer 03 · typography: what I master in solid, what I have shipped with in outline -->
+    <div class="stack-marquees">
+      <StackMarquee :label="copy.stack.coreLabel" :items="stackMastery.core" variant="solid" />
+      <StackMarquee :label="copy.stack.workedLabel" :items="stackMastery.worked" variant="outline" reverse />
+    </div>
+    <div class="content-width">
       <div class="bento">
         <div
           v-for="(group, index) in stackGroups"
@@ -168,7 +175,7 @@
 </template>
 
 <script setup lang="ts">
-import { contact, stackGroupItems, testimonials } from '~/utils/portfolio'
+import { contact, stackGroupItems, stackMastery, testimonials } from '~/utils/portfolio'
 import { splitWords } from '~/utils/motion'
 
 const { copy } = usePortfolioLocale()
