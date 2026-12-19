@@ -32,7 +32,7 @@
     </div>
     <div class="welcome-dialog__footer">
       <span class="welcome-dialog__status">{{ copy.visitor.status }}</span>
-      <button type="button" class="welcome-dialog__action" autofocus @click="dialog?.close()">
+      <button type="button" class="welcome-dialog__action" @click="dialog?.close()">
         {{ copy.visitor.action }}
         <span aria-hidden="true">→</span>
       </button>
@@ -51,16 +51,26 @@ function closeOnBackdrop(event: MouseEvent) {
   }
 }
 
+const AUTO_CLOSE_MS = 8000
+let autoClose: ReturnType<typeof setTimeout> | undefined
+
+// Non-modal corner card: the home stays visible behind it and it leaves on its own
 onMounted(() => {
-  dialog.value?.showModal()
+  dialog.value?.show()
+  autoClose = setTimeout(() => dialog.value?.close(), AUTO_CLOSE_MS)
 })
+
+onBeforeUnmount(() => clearTimeout(autoClose))
 </script>
 
 <style scoped>
 .welcome-dialog {
-  position: relative;
-  width: min(560px, calc(100% - 32px));
+  position: fixed;
+  inset: auto 24px 24px auto;
+  z-index: 60;
+  width: min(380px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
+  margin: 0;
   padding: 0;
   overflow: hidden auto;
   border: 1px solid var(--color-primary-line);
@@ -71,10 +81,9 @@ onMounted(() => {
   animation: welcome-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.welcome-dialog::backdrop {
-  background: rgba(8, 8, 8, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+.welcome-dialog__art,
+.welcome-dialog__status {
+  display: none;
 }
 
 .welcome-dialog__art {
@@ -172,7 +181,7 @@ onMounted(() => {
 }
 
 .welcome-dialog__body {
-  padding: 40px 32px 32px;
+  padding: 16px 24px 16px;
 }
 
 .welcome-dialog__label {
@@ -185,7 +194,7 @@ onMounted(() => {
 .welcome-dialog__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(38px, 8vw, 56px);
+  font-size: 28px;
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -193,9 +202,9 @@ onMounted(() => {
 
 .welcome-dialog__text {
   max-width: 380px;
-  margin: 18px 0 0;
+  margin: 10px 0 0;
   color: var(--color-text-body);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
@@ -203,13 +212,8 @@ onMounted(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  margin: 0 12px 12px;
-  padding: 14px 14px 14px 20px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: rgba(8, 8, 8, 0.55);
+  padding: 4px 24px 20px;
 }
 
 .welcome-dialog__status {
@@ -280,21 +284,34 @@ onMounted(() => {
 }
 
 @media (max-width: 480px) {
+  /* On phones the card stays small so the name and photo remain in view */
+  .welcome-dialog {
+    inset: auto 16px 16px auto;
+  }
+
   .welcome-dialog__top {
-    padding: 18px 16px 0 20px;
+    padding: 12px 12px 0 20px;
+  }
+
+  .welcome-dialog__label,
+  .welcome-dialog__text {
+    display: none;
   }
 
   .welcome-dialog__body {
-    padding: 32px 20px 24px;
+    padding: 0 20px 8px;
+  }
+
+  .welcome-dialog__title {
+    font-size: 22px;
   }
 
   .welcome-dialog__footer {
-    border-radius: 20px;
+    padding: 4px 20px 16px;
   }
 
   .welcome-dialog__action {
-    width: 100%;
-    justify-content: center;
+    height: 38px;
   }
 }
 </style>

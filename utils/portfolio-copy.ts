@@ -148,8 +148,6 @@ export type PortfolioCopy = {
     backToTop: string
   }
   visitor: {
-    counterLabel: string
-    counterHint: string
     windowTitle: string
     greeting: string
     title: string
@@ -198,8 +196,8 @@ function buildCopy(locale: PortfolioLocale, copy: Omit<PortfolioCopy, 'meta'> & 
 export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
   'pt-BR': buildCopy('pt-BR', {
     meta: {
-      title: 'Douglas C Martins | Desenvolvedor PHP Sênior — DCMARTINS.CO',
-      description: 'Douglas C Martins — Desenvolvedor PHP Sênior com 9 anos em e-commerce, pagamentos e produtos digitais. Laravel, Vue.js, RabbitMQ, performance, filas e desenvolvimento com IA.',
+      title: 'Douglas C Martins | Desenvolvedor Full Stack',
+      description: 'Douglas C Martins — Desenvolvedor Full Stack com 9 anos em e-commerce, pagamentos e produtos digitais. Laravel, Vue.js, RabbitMQ, performance, filas e desenvolvimento com IA.',
       shareImageAlt: 'Fundo abstrato do portfólio de Douglas C Martins',
     },
     nav: {
@@ -209,7 +207,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       projects: 'Projetos',
       blog: 'Blog',
       contact: 'Contato',
-      backToTop: 'DCMARTINS.CO — Voltar ao topo',
+      backToTop: 'Voltar ao topo',
       language: 'Idioma',
       main: 'Navegação principal',
     },
@@ -218,7 +216,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       scrollHint: 'Role',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
-      role: 'Desenvolvedor PHP Sênior · Laravel e Vue.js.',
+      role: 'Desenvolvedor Full Stack · PHP/Laravel e Vue.js.',
       summary: [
         'Trabalho principalmente com PHP 8, Laravel e Vue.js em e-commerce, pagamentos e produtos digitais, com cerca de 6 anos no ecossistema Locaweb/LWSA. Atuo em APIs REST, filas com RabbitMQ e Redis, integrações, otimização de consultas MySQL e observabilidade com Datadog e New Relic.',
         'Diagnostico a causa de gargalos, modernizo sistemas legados e melhoro a performance, a segurança e a confiabilidade das aplicações, com Clean Code e DDD. Reduzi uma tela financeira de 30–60 s para 2–3 s e normalizei em cerca de 2 dias uma fila com mais de 12 mil mensagens no RabbitMQ.',
@@ -236,8 +234,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       label: 'Sobre mim',
       title: ['Código cuidadoso.', 'Impacto real.'],
       paragraphs: [
-        'Sou Desenvolvedor Full Stack Sênior, com 9 anos de experiência em desenvolvimento web, e-commerce e pagamentos, atuando principalmente com PHP, Laravel e Vue.js. Tenho experiência em otimização de performance, modernização de sistemas legados, integrações e segurança.',
-        'Meu foco é identificar a causa dos problemas e entregar soluções que gerem resultados concretos. Uno visão de negócio e análise técnica para priorizar soluções e valorizo a colaboração, a troca de conhecimento e a qualidade do código entregue.',
+        'Sou Desenvolvedor Full Stack, com 9 anos de experiência em desenvolvimento web, e-commerce e pagamentos, atuando principalmente com PHP, Laravel e Vue.js. Tenho experiência em otimização de performance, modernização de sistemas legados, integrações e segurança.',
+        'Meu foco é identificar a causa dos problemas e entregar soluções que gerem resultados concretos. Combino visão de negócio e análise técnica para priorizar soluções e valorizo a colaboração, a troca de conhecimento e a qualidade do código entregue.',
       ],
       focus: ['Performance', 'Filas e pagamentos', 'Segurança'],
       stats: [
@@ -471,7 +469,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     contactSection: {
       label: 'Vamos conversar',
       title: ['Vamos construir algo', 'que faça a diferença.'],
-      summary: 'Aberto a vagas remotas de Desenvolvedor Full Stack ou Back-end Sênior (PHP/Laravel).',
+      summary: 'Aberto a vagas remotas de Desenvolvedor Full Stack (PHP/Laravel e Vue.js).',
       action: 'Vamos conversar',
     },
     blog: {
@@ -505,8 +503,6 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       backToTop: 'Voltar ao topo',
     },
     visitor: {
-      counterLabel: 'Visitas neste navegador:',
-      counterHint: 'Contagem salva só neste navegador. Nada é enviado a servidores.',
       windowTitle: 'portfolio / welcome',
       greeting: '// Olá, visitante',
       title: 'Seja bem-vindo',
@@ -518,8 +514,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
   }),
   en: buildCopy('en', {
     meta: {
-      title: 'Douglas C Martins | Senior PHP Developer — DCMARTINS.CO',
-      description: 'Douglas C Martins — Senior PHP Developer with 9 years in e-commerce, payments, and digital products. Laravel, Vue.js, RabbitMQ, performance, queues, and AI-assisted development.',
+      title: 'Douglas C Martins | Full Stack Developer',
+      description: 'Douglas C Martins — Full Stack Developer with 9 years in e-commerce, payments, and digital products. Laravel, Vue.js, RabbitMQ, performance, queues, and AI-assisted development.',
       shareImageAlt: 'Abstract background of the Douglas C Martins portfolio',
     },
     nav: {
@@ -529,7 +525,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       projects: 'Projects',
       blog: 'Blog',
       contact: 'Contact',
-      backToTop: 'DCMARTINS.CO — Back to top',
+      backToTop: 'Back to top',
       language: 'Language',
       main: 'Main navigation',
     },
@@ -538,7 +534,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       scrollHint: 'Scroll',
       location: 'Marília, SP · Remote',
       name: 'Douglas C Martins',
-      role: 'Senior PHP Developer · Laravel and Vue.js.',
+      role: 'Full Stack Developer · PHP/Laravel and Vue.js.',
       summary: [
         'I work mainly with PHP 8, Laravel, and Vue.js in e-commerce, payments, and digital products, with about 6 years in the Locaweb/LWSA ecosystem. I build REST APIs, RabbitMQ and Redis queues, integrations, MySQL query optimization, and observability with Datadog and New Relic.',
         'I find the root cause of bottlenecks, modernize legacy systems, and improve the performance, security, and reliability of applications, with Clean Code and DDD. I cut a financial screen from 30–60 s to 2–3 s and normalized a RabbitMQ queue of more than 12,000 messages in about 2 days.',
@@ -556,7 +552,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       label: 'About me',
       title: ['Thoughtful code.', 'Real-world impact.'],
       paragraphs: [
-        'I am a Senior Full Stack Developer with 9 years of experience in web development, e-commerce, and payments, working mainly with PHP, Laravel, and Vue.js. I have experience in performance optimization, legacy modernization, integrations, and security.',
+        'I am a Full Stack Developer with 9 years of experience in web development, e-commerce, and payments, working mainly with PHP, Laravel, and Vue.js. I have experience in performance optimization, legacy modernization, integrations, and security.',
         'My focus is finding the root cause of problems and delivering solutions with concrete results. I combine business vision and technical analysis to prioritize, and I value collaboration, knowledge sharing, and the quality of the code I ship.',
       ],
       focus: ['Performance', 'Queues and payments', 'Security'],
@@ -791,7 +787,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     contactSection: {
       label: 'Let’s connect',
       title: ['Let’s build something', 'that makes a difference.'],
-      summary: 'Open to remote Senior Full Stack or Back-end (PHP/Laravel) roles.',
+      summary: 'Open to remote Full Stack Developer roles (PHP/Laravel and Vue.js).',
       action: 'Let’s talk',
     },
     blog: {
@@ -825,8 +821,6 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       backToTop: 'Back to top',
     },
     visitor: {
-      counterLabel: 'Visits in this browser:',
-      counterHint: 'Counted only in this browser. Nothing is sent to any server.',
       windowTitle: 'portfolio / welcome',
       greeting: '// Hello, visitor',
       title: 'Welcome',
@@ -838,8 +832,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
   }),
   es: buildCopy('es', {
     meta: {
-      title: 'Douglas C Martins | Desarrollador PHP Sénior — DCMARTINS.CO',
-      description: 'Douglas C Martins — Desarrollador PHP Sénior con 9 años en e-commerce, pagos y productos digitales. Laravel, Vue.js, RabbitMQ, rendimiento, colas y desarrollo con IA.',
+      title: 'Douglas C Martins | Desarrollador Full Stack',
+      description: 'Douglas C Martins — Desarrollador Full Stack con 9 años en e-commerce, pagos y productos digitales. Laravel, Vue.js, RabbitMQ, rendimiento, colas y desarrollo con IA.',
       shareImageAlt: 'Fondo abstracto del portafolio de Douglas C Martins',
     },
     nav: {
@@ -849,7 +843,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       projects: 'Proyectos',
       blog: 'Blog',
       contact: 'Contacto',
-      backToTop: 'DCMARTINS.CO — Volver arriba',
+      backToTop: 'Volver arriba',
       language: 'Idioma',
       main: 'Navegación principal',
     },
@@ -858,7 +852,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       scrollHint: 'Desliza',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
-      role: 'Desarrollador PHP Sénior · Laravel y Vue.js.',
+      role: 'Desarrollador Full Stack · PHP/Laravel y Vue.js.',
       summary: [
         'Trabajo principalmente con PHP 8, Laravel y Vue.js en e-commerce, pagos y productos digitales, con cerca de 6 años en el ecosistema Locaweb/LWSA. Actúo en APIs REST, colas con RabbitMQ y Redis, integraciones, optimización de consultas MySQL y observabilidad con Datadog y New Relic.',
         'Diagnostico la causa de los cuellos de botella, modernizo sistemas legados y mejoro el rendimiento, la seguridad y la confiabilidad de las aplicaciones, con Clean Code y DDD. Reduje una pantalla financiera de 30–60 s a 2–3 s y normalicé en cerca de 2 días una cola de más de 12 mil mensajes en RabbitMQ.',
@@ -876,8 +870,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       label: 'Sobre mí',
       title: ['Código cuidadoso.', 'Impacto real.'],
       paragraphs: [
-        'Soy Desarrollador Full Stack Sénior, con 9 años de experiencia en desarrollo web, e-commerce y pagos, trabajando principalmente con PHP, Laravel y Vue.js. Tengo experiencia en optimización de rendimiento, modernización de sistemas legados, integraciones y seguridad.',
-        'Mi foco es identificar la causa de los problemas y entregar soluciones con resultados concretos. Uno visión de negocio y análisis técnico para priorizar soluciones y valoro la colaboración, el intercambio de conocimiento y la calidad del código entregado.',
+        'Soy Desarrollador Full Stack, con 9 años de experiencia en desarrollo web, e-commerce y pagos, trabajando principalmente con PHP, Laravel y Vue.js. Tengo experiencia en optimización de rendimiento, modernización de sistemas legados, integraciones y seguridad.',
+        'Mi foco es identificar la causa de los problemas y entregar soluciones con resultados concretos. Combino visión de negocio y análisis técnico para priorizar soluciones y valoro la colaboración, el intercambio de conocimiento y la calidad del código entregado.',
       ],
       focus: ['Rendimiento', 'Colas y pagos', 'Seguridad'],
       stats: [
@@ -1111,7 +1105,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     contactSection: {
       label: 'Conectemos',
       title: ['Construyamos algo', 'que marque la diferencia.'],
-      summary: 'Abierto a vacantes remotas de Desarrollador Full Stack o Back-end Sénior (PHP/Laravel).',
+      summary: 'Abierto a vacantes remotas de Desarrollador Full Stack (PHP/Laravel y Vue.js).',
       action: 'Hablemos',
     },
     blog: {
@@ -1145,8 +1139,6 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       backToTop: 'Volver arriba',
     },
     visitor: {
-      counterLabel: 'Visitas en este navegador:',
-      counterHint: 'Conteo guardado solo en este navegador. No se envía nada a ningún servidor.',
       windowTitle: 'portfolio / welcome',
       greeting: '// Hola, visitante',
       title: 'Bienvenido',
