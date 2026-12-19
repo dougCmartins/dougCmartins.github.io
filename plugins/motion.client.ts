@@ -1,4 +1,4 @@
-import { clamp, formatCounter, parseCounter, pinnedProgress, viewProgress } from '~/utils/motion'
+import { clamp, formatCounter, parseCounter, viewProgress } from '~/utils/motion'
 
 /**
  * Scroll and pointer effects for the "6 layers" redesign.
@@ -12,17 +12,13 @@ type Elements = {
   spotlights: HTMLElement[]
   marquees: HTMLElement[]
   fills: { root: HTMLElement, words: HTMLElement[] }[]
-  hscroll: { root: HTMLElement, track: HTMLElement }[]
   stackCards: HTMLElement[]
   revealImages: HTMLElement[]
 }
 
-const WIDE_SCREEN = '(min-width: 901px)'
-
 export default defineNuxtPlugin((nuxtApp) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-  const wide = window.matchMedia(WIDE_SCREEN)
 
   let els: Elements = emptyElements()
   let frameQueued = false
@@ -31,7 +27,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   let counterObserver: IntersectionObserver | undefined
 
   function emptyElements(): Elements {
-    return { glassNav: null, parallax: [], spotlights: [], marquees: [], fills: [], hscroll: [], stackCards: [], revealImages: [] }
+    return { glassNav: null, parallax: [], spotlights: [], marquees: [], fills: [], stackCards: [], revealImages: [] }
   }
 
   function all(selector: string): HTMLElement[] {
@@ -45,33 +41,12 @@ export default defineNuxtPlugin((nuxtApp) => {
       spotlights: all('[data-spotlight]'),
       marquees: all('[data-marquee]'),
       fills: all('[data-text-fill]').map(root => ({ root, words: [...root.querySelectorAll<HTMLElement>('.fill-word')] })),
-      hscroll: all('[data-hscroll]').flatMap((root) => {
-        const track = root.querySelector<HTMLElement>('[data-hscroll-track]')
-        return track ? [{ root, track }] : []
-      }),
       stackCards: all('[data-stack-card]'),
       revealImages: all('[data-reveal-image]'),
     }
-    layoutPinned()
     bindPointerEffects()
     observeCounters()
     queueFrame()
-  }
-
-  /* Horizontal scroll: the section gets the height the track needs, so the page scrolls it sideways. */
-  function layoutPinned() {
-    const pinned = wide.matches && !reduce.matches
-    els.hscroll.forEach(({ root, track }) => {
-      root.classList.toggle('is-pinned', pinned)
-      if (!pinned) {
-        root.style.removeProperty('--hscroll-height')
-        track.style.transform = ''
-        return
-      }
-      const distance = Math.max(0, track.scrollWidth - window.innerWidth + window.innerWidth * 0.1)
-      root.style.setProperty('--hscroll-height', `${window.innerHeight + distance}px`)
-      root.dataset.distance = String(distance)
-    })
   }
 
   function frame() {
@@ -102,15 +77,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       const rect = root.getBoundingClientRect()
       const progress = viewProgress(rect.top, rect.height, vh)
       words.forEach((word, index) => word.classList.toggle('is-on', index / words.length < progress))
-    })
-
-    els.hscroll.forEach(({ root, track }) => {
-      if (!root.classList.contains('is-pinned')) {
-        return
-      }
-      const rect = root.getBoundingClientRect()
-      const progress = pinnedProgress(rect.top, rect.height, vh)
-      track.style.transform = `translate3d(${(-progress * Number(root.dataset.distance || 0)).toFixed(1)}px, 0, 0)`
     })
 
     els.stackCards.forEach((card, index) => {
@@ -259,12 +225,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   watch(locale, () => nextTick(() => ready && collect()))
 
   window.addEventListener('scroll', queueFrame, { passive: true })
-  window.addEventListener('resize', () => {
-    layoutPinned()
-    queueFrame()
-  }, { passive: true })
+  window.addEventListener('resize', queueFrame, { passive: true })
   window.addEventListener('pointermove', onPointerMove, { passive: true })
-  ;[reduce, finePointer, wide].forEach(query => query.addEventListener('change', () => ready && collect()))
+  ;[reduce, finePointer].forEach(query => query.addEventListener('change', () => ready && collect()))
 
   /* The first scan waits for an idle moment, so it never competes with hydration and LCP. */
   function whenIdle(task: () => void) {

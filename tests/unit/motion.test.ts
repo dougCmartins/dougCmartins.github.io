@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFlakes, clamp, formatCounter, parseCounter, pinnedProgress, splitText, splitWords, viewProgress } from '~/utils/motion'
+import { buildFlakes, clamp, formatCounter, parseCounter, splitText, splitWords, viewProgress } from '~/utils/motion'
 
 describe('clamp', () => {
   it('keeps the value inside the range', () => {
@@ -53,22 +53,6 @@ describe('viewProgress', () => {
     // Assert
     expect(before).toBe(0)
     expect(after).toBe(1)
-  })
-})
-
-describe('pinnedProgress', () => {
-  it('maps the scrolled distance of a tall section to 0..1', () => {
-    // Arrange
-    const height = 3000
-    const viewport = 1000
-
-    // Act
-    const half = pinnedProgress(-1000, height, viewport)
-    const flat = pinnedProgress(-1000, 800, viewport)
-
-    // Assert
-    expect(half).toBe(0.5)
-    expect(flat).toBe(0)
   })
 })
 

@@ -52,15 +52,6 @@ export function viewProgress(top: number, height: number, viewport: number, star
   return clamp((viewport * start - top) / (height + viewport * span))
 }
 
-/** Progress of a pinned section whose height is taller than the viewport. */
-export function pinnedProgress(top: number, height: number, viewport: number): number {
-  const distance = height - viewport
-  if (distance <= 0) {
-    return 0
-  }
-  return clamp(-top / distance)
-}
-
 /** Reads the first number of a label such as "12 mil+", "+40%" or "2,5 s". */
 export function parseCounter(label: string): CounterTarget | undefined {
   const match = label.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/)

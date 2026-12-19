@@ -1,11 +1,11 @@
 <template>
-  <div class="stack-marquee" :class="`stack-marquee--${variant}`">
+  <div class="stack-marquee">
     <p class="stack-marquee__label"><span class="text-primary">//</span> {{ label }}</p>
     <ul class="sr-only" :aria-label="label">
       <li v-for="item in items" :key="item">{{ item }}</li>
     </ul>
     <div class="stack-marquee__viewport" aria-hidden="true">
-      <div class="stack-marquee__row" :class="{ 'is-reverse': reverse }" data-marquee>
+      <div class="stack-marquee__row" data-marquee>
         <span v-for="(item, index) in [...items, ...items]" :key="`${item}-${index}`">{{ item }}</span>
       </div>
     </div>
@@ -16,8 +16,6 @@
 defineProps<{
   label: string
   items: readonly string[]
-  variant: 'solid' | 'outline'
-  reverse?: boolean
 }>()
 </script>
 
@@ -56,22 +54,12 @@ defineProps<{
   animation: stack-marquee 50s linear infinite;
 }
 
-.stack-marquee__row.is-reverse {
-  animation-direction: reverse;
-}
-
-/* Solid = what I master; outline = what I have shipped with */
-.stack-marquee--solid .stack-marquee__row {
+.stack-marquee__row {
   color: var(--color-text);
 }
 
-.stack-marquee--solid .stack-marquee__row span:nth-child(4n + 1) {
+.stack-marquee__row span:nth-child(4n + 1) {
   color: var(--color-primary-text);
-}
-
-.stack-marquee--outline .stack-marquee__row {
-  color: transparent;
-  -webkit-text-stroke: 1px #6b7a63;
 }
 
 @keyframes stack-marquee {

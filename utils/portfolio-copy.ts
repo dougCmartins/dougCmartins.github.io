@@ -101,6 +101,8 @@ export type PortfolioCopy = {
     impactLabel: string
     readMore: string
     readLess: string
+    previous: string
+    next: string
     jobs: readonly JobCopy[]
   }
   stack: {
@@ -242,6 +244,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Desafio',
       impactLabel: 'Resultados',
       readMore: 'Ler mais',
+      previous: 'Experiência anterior',
+      next: 'Próxima experiência',
       readLess: 'Ler menos',
       jobs: [
         {
@@ -551,6 +555,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Challenge',
       impactLabel: 'Results',
       readMore: 'Read more',
+      previous: 'Previous role',
+      next: 'Next role',
       readLess: 'Read less',
       jobs: [
         {
@@ -860,6 +866,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Desafío',
       impactLabel: 'Resultados',
       readMore: 'Leer más',
+      previous: 'Experiencia anterior',
+      next: 'Siguiente experiencia',
       readLess: 'Leer menos',
       jobs: [
         {

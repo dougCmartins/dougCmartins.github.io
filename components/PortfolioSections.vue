@@ -25,17 +25,27 @@
   </section>
 
   <!-- Layer 05 · motion: horizontal scroll with tilt cards -->
-  <section id="experience" class="hscroll" data-hscroll aria-labelledby="experience-title">
-    <div class="hscroll__stick">
-      <div class="content-width">
-        <SectionHeading
-          :label="copy.experience.label"
-          :title="copy.experience.title"
-          title-id="experience-title"
-        />
-      </div>
-      <div class="hscroll__track" data-hscroll-track>
-        <p class="hscroll__intro lede">{{ copy.experience.intro.join(' ') }}</p>
+  <section id="experience" class="hscroll" aria-labelledby="experience-title">
+    <div class="content-width">
+      <SectionHeading
+        :label="copy.experience.label"
+        :title="copy.experience.title"
+        title-id="experience-title"
+        :intro="copy.experience.intro.join(' ')"
+      />
+    </div>
+    <div class="hscroll__frame">
+      <button
+        type="button"
+        class="hscroll__nav hscroll__nav--prev"
+        :aria-label="copy.experience.previous"
+        aria-controls="experience-track"
+        :disabled="atStart"
+        @click="scrollExperience(-1)"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <div id="experience-track" ref="experienceTrack" class="hscroll__track" @scroll.passive="updateEdges">
         <ExperienceCard
           v-for="(job, index) in copy.experience.jobs"
           :key="job.id"
@@ -45,6 +55,16 @@
           :read-more="copy.experience.readMore"
         />
       </div>
+      <button
+        type="button"
+        class="hscroll__nav hscroll__nav--next"
+        :aria-label="copy.experience.next"
+        aria-controls="experience-track"
+        :disabled="atEnd"
+        @click="scrollExperience(1)"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
     </div>
   </section>
 
@@ -96,8 +116,13 @@
     </div>
     <!-- Layer 03 · typography: what I master in solid, what I have shipped with in outline -->
     <div class="stack-marquees">
-      <StackMarquee :label="copy.stack.coreLabel" :items="stackMastery.core" variant="solid" />
-      <StackMarquee :label="copy.stack.workedLabel" :items="stackMastery.worked" variant="outline" reverse />
+      <StackMarquee :label="copy.stack.coreLabel" :items="stackMastery.core" />
+      <div class="content-width worked-stack">
+        <p class="worked-stack__label"><span class="text-primary">//</span> {{ copy.stack.workedLabel }}</p>
+        <ul class="tech-row" :aria-label="copy.stack.workedLabel">
+          <li v-for="item in stackMastery.worked" :key="item" class="tech-tag">{{ item }}</li>
+        </ul>
+      </div>
     </div>
     <div class="content-width">
       <div class="bento">
@@ -179,6 +204,33 @@ import { contact, stackGroupItems, stackMastery, testimonials } from '~/utils/po
 import { splitWords } from '~/utils/motion'
 
 const { copy } = usePortfolioLocale()
+
+/* Experience row: the side buttons move one card at a time */
+const experienceTrack = ref<HTMLElement | null>(null)
+const atStart = ref(true)
+const atEnd = ref(false)
+
+function updateEdges() {
+  const track = experienceTrack.value
+  if (!track) {
+    return
+  }
+  atStart.value = track.scrollLeft <= 4
+  atEnd.value = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
+}
+
+function scrollExperience(direction: 1 | -1) {
+  const track = experienceTrack.value
+  const card = track?.querySelector<HTMLElement>('.experience-card')
+  if (!track || !card) {
+    return
+  }
+  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: reduce ? 'auto' : 'smooth' })
+}
+
+onMounted(updateEdges)
 
 const fillWords = computed(() => splitWords(copy.value.about.paragraphs[0] ?? ''))
 const otherParagraphs = computed(() => copy.value.about.paragraphs.slice(1))

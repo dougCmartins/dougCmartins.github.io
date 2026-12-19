@@ -57,7 +57,7 @@
   --font-display: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
   --font-sans: "Space Grotesk", "Space Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
-  --text-section: clamp(32px, 4.4vw, 56px);
+  --text-section: clamp(30px, 3.6vw, 46px);
   --text-title: 22px;
   --text-body: 15px;
   --text-label: 12px;
@@ -398,18 +398,19 @@ button:focus-visible {
 
 /* About: scroll text fill + counters */
 .text-fill {
-  max-width: 28ch;
+  max-width: 40ch;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.6vw, 44px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
   color: var(--color-text);
 }
 
+/* The fill only brightens the text: it starts at body grey, never too dark to read */
 .motion-ready .fill-word {
-  color: #2e332b;
+  color: var(--color-text-body);
   transition: color 300ms ease;
 }
 
@@ -464,11 +465,19 @@ button:focus-visible {
   font-size: 15px;
 }
 
-/* Experience: horizontal scroll. Without JS (or on small screens) it is a native swipe row. */
+/* Experience: a native swipe row, moved one card at a time by floating side buttons */
 .hscroll {
   position: relative;
   z-index: 1;
   padding: 96px 0 0;
+}
+
+.hscroll .section-title {
+  max-width: none;
+}
+
+.hscroll__frame {
+  position: relative;
 }
 
 .hscroll__track {
@@ -476,87 +485,58 @@ button:focus-visible {
   gap: 22px;
   padding: 8px max(32px, calc((100% - 1160px) / 2)) 24px;
   overflow-x: auto;
+  scroll-padding-inline: max(32px, calc((100% - 1160px) / 2));
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
-.hscroll.is-pinned {
-  height: var(--hscroll-height, auto);
-  padding-top: 0;
+.hscroll__track::-webkit-scrollbar {
+  display: none;
 }
 
-.hscroll.is-pinned .hscroll__stick {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100vh;
-  overflow: hidden;
+.hscroll__nav {
+  position: absolute;
+  /* Centred on the screenshots, so the buttons never cover a card's text */
+  top: 200px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-line-strong, rgba(255, 255, 255, 0.18));
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--color-text);
+  font-size: 20px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--duration-surface) ease,
+    border-color var(--duration-surface) ease,
+    color var(--duration-surface) ease,
+    opacity var(--duration-surface) ease;
 }
 
-.hscroll.is-pinned .hscroll__stick {
-  padding-top: 64px;
+.hscroll__nav--prev {
+  left: max(12px, calc((100% - 1160px) / 2 - 72px));
 }
 
-.hscroll.is-pinned .section-heading {
-  gap: 10px;
-  margin-bottom: 3vh;
+.hscroll__nav--next {
+  right: max(12px, calc((100% - 1160px) / 2 - 72px));
 }
 
-.hscroll .section-title {
-  max-width: none;
+.hscroll__nav:hover:not(:disabled),
+.hscroll__nav:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
 }
 
-/* The intro opens the track, so the cards get the full height of the screen */
-.hscroll__intro {
-  flex: none;
-  align-self: center;
-  width: min(300px, 82vw);
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-@media (max-height: 860px) and (min-width: 901px) {
-  .experience-card {
-    gap: 10px;
-    padding: 20px;
-  }
-
-  .experience-card__media {
-    aspect-ratio: 16 / 5;
-  }
-
-  .experience-card__challenge {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .experience-card .tech-tag {
-    padding: 1px 7px;
-    font-size: 11px;
-  }
-}
-
-/* Short laptop screens: the card keeps the essentials, the full story is one click away */
-@media (max-height: 800px) and (min-width: 901px) {
-  .experience-card__challenge {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-  }
-
-  .experience-card .tech-row {
-    display: none;
-  }
-}
-
-.hscroll.is-pinned .hscroll__track {
-  overflow: visible;
-  scroll-snap-type: none;
-  will-change: transform;
+.hscroll__nav:disabled {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .experience-card {
@@ -768,9 +748,9 @@ button:focus-visible {
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 
@@ -968,8 +948,8 @@ button:focus-visible {
 
 .contact-title {
   max-width: 16ch;
-  font-size: clamp(40px, 7vw, 96px);
-  line-height: 0.98;
+  font-size: clamp(36px, 5.4vw, 72px);
+  line-height: 1;
   letter-spacing: -0.05em;
 }
 
@@ -1058,8 +1038,8 @@ button:focus-visible {
 }
 
 .case-title {
-  font-size: clamp(40px, 7vw, 80px);
-  line-height: 0.98;
+  font-size: clamp(36px, 5.6vw, 64px);
+  line-height: 1;
   letter-spacing: -0.045em;
 }
 
@@ -1301,6 +1281,14 @@ button:focus-visible {
 
   .hscroll__track {
     padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+
+  .hscroll__nav {
+    top: 150px;
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
   }
 
   .stack-card {
@@ -1459,16 +1447,16 @@ button:focus-visible {
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(32px, 4.6vw, 52px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -0.045em;
 }
 
 .blog-article__lede {
-  max-width: 30ch;
-  margin-top: 56px;
-  font-size: clamp(24px, 3.2vw, 38px);
+  max-width: 42ch;
+  margin-top: 40px;
+  font-size: clamp(19px, 2vw, 24px);
 }
 
 .blog-article__stats {
@@ -1483,9 +1471,9 @@ button:focus-visible {
   margin: 0 0 22px;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.8vw, 44px);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
@@ -1665,8 +1653,32 @@ button:focus-visible {
 
 .stack-marquees {
   display: grid;
-  gap: 28px;
+  gap: 32px;
   margin-bottom: 48px;
+}
+
+.worked-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.worked-stack__label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.worked-stack .tech-row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.worked-stack .tech-tag {
+  padding: 5px 12px;
+  color: var(--color-text-body);
+  font-size: 14px;
 }
 
 .sr-only {
@@ -1679,13 +1691,4 @@ button:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* In posts the lede must stay readable before it lights up: muted gray, then white */
-.motion-ready .blog-article__lede .fill-word {
-  color: var(--color-text-muted);
-}
-
-.motion-ready .blog-article__lede .fill-word.is-on {
-  color: var(--color-text);
 }
