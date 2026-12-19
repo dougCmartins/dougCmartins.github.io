@@ -1,25 +1,18 @@
 <template>
-  <NuxtLink class="experience-card hover-lift" :to="`/experience/${job.id}`">
-    <div class="experience-card__media">
-      <img
-        :src="job.shotSmall"
-        :srcset="`${job.shotSmall} 640w, ${job.shot} 1024w`"
-        sizes="(max-width: 900px) 100vw, 560px"
-        width="640"
-        height="311"
-        :alt="job.shotAlt"
-        loading="lazy"
-        decoding="async"
-      >
+  <NuxtLink class="experience-card" :class="{ 'is-current': current }" :to="`/experience/${job.id}`" data-tilt>
+    <span class="experience-card__glare" aria-hidden="true" />
+    <div class="experience-card__top">
+      <span class="experience-card__index">{{ position }}</span>
+      <span class="experience-card__period">{{ job.period }}</span>
     </div>
+    <CompanyIcon :company="job.id" />
     <div class="experience-card__body">
-      <p class="experience-card__period">{{ job.period }}</p>
       <div class="experience-card__head">
-        <h3 class="card-title">{{ job.company }}</h3>
+        <h3 class="experience-card__company">{{ job.company }}</h3>
         <span class="experience-card__arrow" aria-hidden="true">→</span>
       </div>
       <p class="experience-card__role">{{ job.role }} · {{ job.domain }}</p>
-      <p class="body">{{ job.challenge }}</p>
+      <p class="experience-card__challenge">{{ job.challenge }}</p>
       <ul class="tech-row" aria-hidden="true">
         <li v-for="item in job.stack" :key="item" class="tech-tag">{{ item }}</li>
       </ul>
@@ -44,7 +37,11 @@ import type { PortfolioCopy } from '~/utils/portfolio-copy'
 const props = defineProps<{
   job: PortfolioCopy['experience']['jobs'][number]
   readMore: string
+  index: number
+  total: number
 }>()
 
 const highlights = computed(() => jobHighlights(props.job))
+const current = computed(() => props.index === 0)
+const position = computed(() => `${String(props.index + 1).padStart(2, '0')} / ${String(props.total).padStart(2, '0')}`)
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <header class="site-header">
+  <header class="site-header" data-glass-nav>
     <div class="content-width site-bar">
       <NuxtLink class="brand" to="/" :aria-label="copy.nav.backToTop">&lt;dcmartins /&gt;</NuxtLink>
       <nav class="nav" :aria-label="copy.nav.main">
@@ -121,6 +121,43 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 24px;
   min-height: 64px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    width 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    min-height 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    padding 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+/* Glass nav: after the first scroll the bar shrinks into a glass pill */
+.site-header {
+  transition:
+    top 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+@media (min-width: 861px) {
+  .site-header.is-glass {
+    top: 12px;
+    border-bottom-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-header.is-glass .site-bar {
+    width: min(1000px, calc(100% - 32px));
+    min-height: 54px;
+    padding: 0 10px 0 22px;
+    border-color: var(--color-line);
+    background: rgba(17, 17, 17, 0.62);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  }
 }
 
 .brand {

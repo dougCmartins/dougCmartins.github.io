@@ -73,6 +73,7 @@ export type PortfolioCopy = {
   }
   hero: {
     availability: string
+    scrollHint: string
     location: string
     name: string
     role: string
@@ -90,6 +91,7 @@ export type PortfolioCopy = {
     title: readonly string[]
     paragraphs: readonly string[]
     focus: readonly string[]
+    stats: readonly { value: string, label: string }[]
   }
   experience: {
     label: string
@@ -199,6 +201,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Disponível para vagas remotas',
+      scrollHint: 'Role',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
       role: 'Desenvolvedor PHP Sênior · Laravel e Vue.js.',
@@ -223,6 +226,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'Meu foco é identificar a causa dos problemas e entregar soluções que gerem resultados concretos. Uno visão de negócio e análise técnica para priorizar soluções e valorizo a colaboração, a troca de conhecimento e a qualidade do código entregue.',
       ],
       focus: ['Performance', 'Filas e pagamentos', 'Segurança'],
+      stats: [
+        { value: '9', label: 'anos em desenvolvimento web' },
+        { value: '6', label: 'anos no ecossistema Locaweb/LWSA' },
+        { value: '12 mil+', label: 'mensagens normalizadas no RabbitMQ' },
+      ],
     },
     experience: {
       label: 'Experiência',
@@ -499,6 +507,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Available for remote roles',
+      scrollHint: 'Scroll',
       location: 'Marília, SP · Remote',
       name: 'Douglas C Martins',
       role: 'Senior PHP Developer · Laravel and Vue.js.',
@@ -523,6 +532,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'My focus is finding the root cause of problems and delivering solutions with concrete results. I combine business vision and technical analysis to prioritize, and I value collaboration, knowledge sharing, and the quality of the code I ship.',
       ],
       focus: ['Performance', 'Queues and payments', 'Security'],
+      stats: [
+        { value: '9', label: 'years in web development' },
+        { value: '6', label: 'years in the Locaweb/LWSA ecosystem' },
+        { value: '12k+', label: 'RabbitMQ messages normalized' },
+      ],
     },
     experience: {
       label: 'Experience',
@@ -799,6 +813,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Disponible para vacantes remotas',
+      scrollHint: 'Desliza',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
       role: 'Desarrollador PHP Sénior · Laravel y Vue.js.',
@@ -823,6 +838,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'Mi foco es identificar la causa de los problemas y entregar soluciones con resultados concretos. Uno visión de negocio y análisis técnico para priorizar soluciones y valoro la colaboración, el intercambio de conocimiento y la calidad del código entregado.',
       ],
       focus: ['Rendimiento', 'Colas y pagos', 'Seguridad'],
+      stats: [
+        { value: '9', label: 'años en desarrollo web' },
+        { value: '6', label: 'años en el ecosistema Locaweb/LWSA' },
+        { value: '12 mil+', label: 'mensajes normalizados en RabbitMQ' },
+      ],
     },
     experience: {
       label: 'Experiencia',

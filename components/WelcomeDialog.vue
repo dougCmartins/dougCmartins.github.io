@@ -141,7 +141,7 @@ onMounted(() => {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(28px, 6vw, 36px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
 }
 

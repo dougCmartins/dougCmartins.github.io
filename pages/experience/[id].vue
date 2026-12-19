@@ -6,6 +6,7 @@
       </NuxtLink>
 
       <header class="case-header">
+        <CompanyIcon :company="job.id" />
         <p class="code-label">
           <span class="code-label__mark">/*</span> {{ job.period }} <span class="code-label__mark">*/</span>
         </p>
@@ -27,21 +28,22 @@
         <span class="code-divider__line" aria-hidden="true" />
       </p>
 
-      <ul class="result-list" :aria-label="copy.experience.impactLabel">
-        <li v-for="story in job.stories" :key="story.id" class="result-item">
-          <span class="result-item__arrow" aria-hidden="true">→</span>
-          <div class="result-item__copy">
-            <p v-if="story.title || story.value || story.before" class="result-item__head">
-              <strong v-if="story.title" class="result-item__title">{{ story.title }}</strong>
-              <span v-if="story.before" class="result-item__metric">{{ story.before }} → {{ story.after }}</span>
-              <span v-else-if="story.value" class="result-item__metric">{{ story.value }} {{ story.unit }}</span>
-            </p>
-            <p class="result-item__detail">{{ story.detail }}</p>
-          </div>
+      <ul class="result-list bento" :aria-label="copy.experience.impactLabel">
+        <li
+          v-for="(story, index) in job.stories"
+          :key="story.id"
+          class="result-item bento-card reveal"
+          :class="`bento-span-${resultSpans[index]}`"
+        >
+          <p v-if="story.before" class="bento__kicker">{{ story.before }} → {{ story.after }}</p>
+          <p v-else-if="story.value" class="bento__kicker">{{ story.value }} {{ story.unit }}</p>
+          <p v-else class="bento__kicker">→ {{ String(index + 1).padStart(2, '0') }}</p>
+          <h3 v-if="story.title" class="bento__title">{{ story.title }}</h3>
+          <p class="result-item__detail">{{ story.detail }}</p>
         </li>
       </ul>
 
-      <figure class="case-shot">
+      <figure class="case-shot" data-reveal-image>
         <img
           :src="job.shot"
           :srcset="`${job.shotSmall} 640w, ${job.shot} 1024w`"
@@ -68,16 +70,17 @@
         </a>
       </div>
 
-      <NuxtLink v-if="upcoming" class="next-case hover-lift" :to="`/experience/${upcoming.id}`">
-        <span class="next-case__label"><span class="text-primary">//</span> {{ upcoming.period }}</span>
-        <span class="next-case__name">{{ upcoming.company }} <span aria-hidden="true">→</span></span>
+      <NuxtLink v-if="upcoming" class="next-case bento-card" :to="`/experience/${upcoming.id}`">
+        <span class="bento__kicker">{{ upcoming.period }}</span>
+        <span class="bento__title next-case__name">{{ upcoming.company }} <span aria-hidden="true">→</span></span>
+        <span class="next-case__label">{{ upcoming.role }} · {{ upcoming.domain }}</span>
       </NuxtLink>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { findJob, jobHighlights, nextJob } from '~/utils/experience'
+import { bentoSpans, findJob, jobHighlights, nextJob } from '~/utils/experience'
 
 const route = useRoute()
 const { copy } = usePortfolioLocale()
@@ -86,6 +89,7 @@ const siteUrl = useRuntimeConfig().public.siteUrl
 const jobId = computed(() => String(route.params.id))
 const job = computed(() => findJob(copy.value.experience.jobs, jobId.value))
 const upcoming = computed(() => nextJob(copy.value.experience.jobs, jobId.value))
+const resultSpans = computed(() => bentoSpans(job.value?.stories.length ?? 0))
 
 const impactLine = computed(() => (job.value ? jobHighlights(job.value, Number.POSITIVE_INFINITY) : [])
   .map(item => [item.value, item.label].filter(Boolean).join(' '))

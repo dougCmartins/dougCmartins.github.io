@@ -31,9 +31,9 @@
         </a>
       </div>
 
-      <NuxtLink v-if="upcoming" class="next-case hover-lift" :to="`/blog/${upcoming.slug}`">
-        <span class="next-case__label"><span class="text-primary">//</span> {{ copy.blog.nextLabel }}</span>
-        <span class="next-case__name">{{ upcoming.title }} <span aria-hidden="true">→</span></span>
+      <NuxtLink v-if="upcoming" class="next-case bento-card" :to="`/blog/${upcoming.slug}`">
+        <span class="bento__kicker">{{ copy.blog.nextLabel }}</span>
+        <span class="bento__title next-case__name">{{ upcoming.title }} <span aria-hidden="true">→</span></span>
       </NuxtLink>
     </div>
   </article>

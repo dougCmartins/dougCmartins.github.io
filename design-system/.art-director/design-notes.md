@@ -11,7 +11,7 @@ Direção visual do portfólio desde out. 2026. Factos de design, não instruç�
 
 - Canvas escuro `#080808` em todas as secções. Não há faixas brancas.
 - Verde `#3f8e00` (botão usa `#347800` para contraste AA com texto branco), verde de texto `#62ba1b`, acento laranja `#ffa217` só em períodos e rótulos de coluna.
-- Raleway 800/700 nos títulos, IBM Plex Mono nos rótulos/tags/meta, fonte do sistema no texto corrido.
+- Space Grotesk nos títulos e no texto corrido, JetBrains Mono nos rótulos/tags/meta (fontes servidas pelo próprio site).
 - Vocabulário de terminal: `/* rótulo */`, `// Secção ────`, cursor a piscar no cargo, grelha de 50px no hero e no contacto.
 - particles.js num canvas fixo atrás do conteúdo; desligado com `prefers-reduced-motion`.
 - Cards planos com borda `#222222`; no hover sobem 4px com sombra verde suave.

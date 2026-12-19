@@ -17,7 +17,7 @@
 
       <div class="blog-list">
         <article v-for="post in posts" :key="post.slug">
-          <NuxtLink class="blog-card card hover-lift" :to="`/blog/${post.slug}`">
+          <NuxtLink class="blog-card bento-card" :to="`/blog/${post.slug}`">
             <BlogPostMeta :date="post.date" :minutes="post.readingMinutes" />
             <h2 class="blog-card__title">{{ post.title }}</h2>
             <p class="blog-card__excerpt">{{ post.excerpt }}</p>
