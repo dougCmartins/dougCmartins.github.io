@@ -6,7 +6,6 @@
       </NuxtLink>
 
       <header class="case-header">
-        <CompanyIcon :company="job.id" />
         <p class="code-label">
           <span class="code-label__mark">/*</span> {{ job.period }} <span class="code-label__mark">*/</span>
         </p>
