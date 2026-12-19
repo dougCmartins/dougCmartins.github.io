@@ -7,6 +7,11 @@ export function sortPostsByDate<T extends Pick<BlogPost, 'date'>>(posts: readonl
   return [...posts].sort((first, second) => second.date.localeCompare(first.date))
 }
 
+/** LinkedIn hooks end titles with "!!"; on the portfolio the title reads as an article, without them. */
+export function toSiteTitle(title: string): string {
+  return title.replace(/\s*!{2,}\s*$/, '').trim()
+}
+
 export function toSummary({ sections: _sections, ...summary }: BlogPost): BlogPostSummary {
   return summary
 }

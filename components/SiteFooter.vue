@@ -1,9 +1,8 @@
 <template>
   <footer class="site-footer">
     <div class="content-width footer-inner">
-      <NuxtLink class="brand-footer" to="/">DCMARTINS.CO</NuxtLink>
+      <NuxtLink class="brand-footer" to="/">&lt;dcmartins /&gt;</NuxtLink>
       <span>{{ copy.footer.rights }}</span>
-      <VisitCounter />
       <NuxtLink class="link-underline" to="/#top">{{ copy.footer.backToTop }}</NuxtLink>
     </div>
   </footer>

@@ -756,7 +756,7 @@ button:focus-visible {
 }
 
 .stack-card__quote {
-  align-self: end;
+  align-self: start;
   max-width: 62ch;
   margin: 0;
   color: var(--color-text);

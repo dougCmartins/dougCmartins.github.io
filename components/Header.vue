@@ -339,5 +339,10 @@ onBeforeUnmount(() => {
     border-left: 0;
     gap: 4px;
   }
+
+  /* After the first scroll the section links fold away, so the bar is a single line */
+  .site-header.is-glass .nav {
+    display: none;
+  }
 }
 </style>

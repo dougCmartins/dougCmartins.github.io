@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { BLOG_FIRST_CURSOR, articleStats, feedCursors, findPost, followingPost, formatPostDate, paginatePosts, readingTimeLabel, sortPostsByDate, toSummary } from '~/utils/blog'
+import { BLOG_FIRST_CURSOR, articleStats, feedCursors, findPost, followingPost, formatPostDate, paginatePosts, readingTimeLabel, sortPostsByDate, toSiteTitle, toSummary } from '~/utils/blog'
 import type { BlogPost } from '~/types/blog'
 
 function post(slug: string, date: string): BlogPost {
@@ -212,5 +212,29 @@ describe('articleStats', () => {
       { value: '2', label: 'parts' },
       { value: '2', label: 'highlights' },
     ])
+  })
+})
+
+describe('toSiteTitle', () => {
+  it('drops the LinkedIn "!!" hook from the end of the title', () => {
+    // Arrange
+    const title = 'O ChatGPT não é mágica, é atenção !!'
+
+    // Act
+    const siteTitle = toSiteTitle(title)
+
+    // Assert
+    expect(siteTitle).toBe('O ChatGPT não é mágica, é atenção')
+  })
+
+  it('keeps a title without the hook unchanged', () => {
+    // Arrange
+    const title = 'Arquitetura não começa no diagrama'
+
+    // Act
+    const siteTitle = toSiteTitle(title)
+
+    // Assert
+    expect(siteTitle).toBe(title)
   })
 })
