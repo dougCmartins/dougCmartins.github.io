@@ -1,0 +1,188 @@
+{
+  "slug": "lei-de-brooks-agentes-ia",
+  "title": "Mais agentes de IA não salvam projeto atrasado !!",
+  "excerpt": "Como a Lei de Brooks, de 1975, explica por que paralelizar código com agentes sem uma arquitetura clara só tira o gargalo do teclado e joga na revisão.",
+  "date": "2026-12-08",
+  "readingMinutes": 3,
+  "tags": [
+    "ArquiteturaDeSoftware",
+    "EngenhariaDeSoftware",
+    "InteligenciaArtificial",
+    "AgentesDeIA",
+    "CodeReview",
+    "DesenvolvimentoDeSoftware",
+    "Programacao"
+  ],
+  "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536037324384665600/",
+  "sections": [
+    {
+      "label": "Arquitetura · Engenharia de Software",
+      "heading": "Colocar mais agentes de IA num projeto atrasado não salva o prazo.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A promessa do momento é \"paraleliza tudo com agentes que entrega em metade do tempo\". Esse filme é de 1975. Só trocaram o elenco: antes eram mais pessoas, agora são mais agentes. O roteiro e o final continuam os mesmos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cenário ilustrativo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Time de 3 devs, sprint atrasada. A \"solução\": ligar 6 agentes gerando PR em paralelo."
+        },
+        {
+          "type": "list",
+          "items": [
+            "14 PRs abertos, 3 pessoas para revisar",
+            "Cada agente escolheu um padrão diferente",
+            "Conflito de merge vira o trabalho do dia",
+            "O bug de integração aparece só no fim"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "O que um livro de 1975 já dizia",
+      "heading": "O homem-mês é um mito. Custo escala com gente × tempo. Progresso, não.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Nem toda tarefa divide"
+        },
+        {
+          "type": "paragraph",
+          "text": "Colher trigo divide entre muitos. Depurar e integrar sistema não: são etapas sequenciais. Mais braços não encurtam fila sequencial."
+        },
+        {
+          "type": "note",
+          "text": "9 meses de gestação não viram 1 com 9 pessoas"
+        },
+        {
+          "type": "subheading",
+          "text": "Comunicação cresce mais rápido"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada novo participante precisa se alinhar com os outros. Os canais crescem em n(n−1)/2."
+        },
+        {
+          "type": "note",
+          "text": "3 → 3 · 9 → 36"
+        },
+        {
+          "type": "note",
+          "text": "canais de alinhamento"
+        },
+        {
+          "type": "subheading",
+          "text": "Quem entra precisa de contexto"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gente nova (ou agente novo) consome tempo de quem já sabe: explicar regra, revisar, corrigir rota."
+        },
+        {
+          "type": "note",
+          "text": "\"Adicionar gente a um projeto atrasado o deixa mais atrasado.\""
+        },
+        {
+          "type": "callout",
+          "text": "Fonte: o capítulo 2 de O Mítico Homem-Mês descreve exatamente esse ciclo: atrasou, coloca mais gente, atrasa mais, coloca mais gente."
+        }
+      ]
+    },
+    {
+      "label": "E com IA, o que mudou?",
+      "heading": "A IA barateou escrever. Não barateou decidir.",
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Ficou barato",
+              "Continua caro",
+              "Quem paga a conta"
+            ],
+            [
+              "Digitar código",
+              "Revisar e integrar o código",
+              "Quem revisa o PR"
+            ],
+            [
+              "Gerar 5 versões da solução",
+              "Escolher a certa para o seu contexto",
+              "Quem conhece o domínio"
+            ],
+            [
+              "Escrever teste",
+              "Saber o que precisa ser testado",
+              "Quem entende o risco"
+            ],
+            [
+              "Abrir PR em paralelo",
+              "Manter um padrão único no sistema",
+              "Quem cuida da arquitetura"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Resumo: o gargalo não sumiu, mudou de lugar. Saiu do teclado e foi para a revisão, a integração e a decisão de arquitetura."
+        }
+      ]
+    },
+    {
+      "label": "Armadilhas e trade-offs",
+      "heading": "Onde o \"paraleliza com agentes\" quebra",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Agente sem contexto"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada agente sem a mesma especificação é mais um canal de comunicação. Você vira o tradutor entre eles."
+        },
+        {
+          "type": "subheading",
+          "text": "Paralelizar o sequencial"
+        },
+        {
+          "type": "paragraph",
+          "text": "Debug, migração de dados e integração têm ordem. Rodar em paralelo só gera retrabalho mais rápido."
+        },
+        {
+          "type": "subheading",
+          "text": "Medir saída, não progresso"
+        },
+        {
+          "type": "paragraph",
+          "text": "Linhas geradas e PRs abertos sobem. Funcionalidade pronta em produção, nem sempre."
+        },
+        {
+          "type": "callout",
+          "text": "Depende de quê? Agentes em paralelo funcionam quando a tarefa é de fato divisível (módulos isolados, contratos claros) e existe uma arquitetura definida que humanos e agentes seguem. Sem isso, você só acelerou o caos."
+        }
+      ]
+    },
+    {
+      "label": "Conclusão",
+      "heading": "A IA não revogou a Lei de Brooks. Só mudou quem paga a conta.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Integridade conceitual é a consideração mais importante no design de sistemas. Com agentes, ela vale ainda mais.Para ir mais fundo: O Mítico Homem-Mês, Frederick P. Brooks Jr. (cap. 2 e 4)"
+        },
+        {
+          "type": "subheading",
+          "text": "E no seu time?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mais agentes trouxeram mais entrega ou mais PR para revisar? Me conta nos comentários."
+        }
+      ]
+    }
+  ]
+}
