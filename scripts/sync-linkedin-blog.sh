@@ -30,7 +30,8 @@ if [ ! -d "$WORKTREE/.git" ] && [ ! -f "$WORKTREE/.git" ]; then
   git -C "$REPO_DIR" worktree add --quiet --detach "$WORKTREE" origin/main
 fi
 cd "$WORKTREE"
-git checkout --quiet --detach origin/main
+# --force: a previous run may have left an untracked copy of a post that is now tracked on main.
+git checkout --quiet --force --detach origin/main
 git reset --quiet --hard origin/main
 git clean --quiet -fd content/blog
 

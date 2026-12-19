@@ -79,7 +79,7 @@ export const testimonials = [
     id: 'nana',
     name: 'Nanachara Vicente da Silva',
     role: 'Squad Leader',
-    quote: 'Douglas tem um olhar crítico com relação ao código gerado. Das poucas pessoas que naturalmente levam em conta a segurança da informação. um profissional ético e muito alinhado com as necessidades da empresa e do cliente final',
+    quote: 'Douglas tem um olhar crítico com relação ao código gerado. Das poucas pessoas que naturalmente levam em conta a segurança da informação. Um profissional ético e muito alinhado com as necessidades da empresa e do cliente final.',
     photo: '/images/depoimentos/nana.jpg',
     monogram: null,
   },
