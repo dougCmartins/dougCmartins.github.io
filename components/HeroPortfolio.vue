@@ -109,7 +109,8 @@ const marqueeItems = computed(() => {
 
 function flakeStyle(flake: Flake) {
   return {
-    left: `${flake.left}%`,
+    /* Flakes stay in the right strip around the portrait, never over the text column */
+    left: `${62 + flake.left * 0.36}%`,
     top: `${flake.top}%`,
     width: `${flake.size}px`,
     height: `${Math.round(flake.size * 0.87)}px`,
@@ -351,6 +352,11 @@ function flakeStyle(flake: Flake) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  /* On phones the text takes the full width, so the flakes step aside */
+  .flake {
+    display: none;
   }
 
   .portrait {
