@@ -62,7 +62,7 @@
   --text-body: 15px;
   --text-label: 12px;
   --leading-body: 1.7;
-  --radius-control: 6px;
+  --radius-control: 999px;
   --radius-card: 8px;
   --shadow-primary: 0 8px 15px rgba(63, 142, 0, 0.3);
   --shadow-primary-hover: 0 12px 22px rgba(63, 142, 0, 0.5);
@@ -322,18 +322,21 @@ ol {
   height: 42px;
   padding: 0 22px;
   border: 1px solid transparent;
+  /* Same pill as the Blog button in the menu */
   border-radius: var(--radius-control);
   color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 14px;
+  font-family: var(--font-display);
+  font-size: 15px;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--duration-color) ease,
     border-color var(--duration-color) ease,
     box-shadow var(--duration-surface) ease,
-    transform var(--duration-transform) ease;
+    transform var(--duration-transform) ease,
+    translate 200ms ease-out;
 }
 
 .button svg {
@@ -357,7 +360,7 @@ ol {
 .button--lg {
   height: 50px;
   padding: 0 28px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .button:active {

@@ -45,11 +45,11 @@
             {{ copy.hero.viewProjects }}
             <ButtonArrow />
           </a>
-          <a class="button button--ghost" :href="cvFile.href" :download="cvFile.downloadName">
+          <a class="button button--ghost button--lg" :href="cvFile.href" :download="cvFile.downloadName">
             {{ copy.hero.downloadCv }}
             <ButtonArrow />
           </a>
-          <a class="button button--ghost" :href="contact.linkedin" target="_blank" rel="noreferrer">
+          <a class="button button--ghost button--lg" :href="contact.linkedin" target="_blank" rel="noreferrer">
             {{ copy.hero.linkedin }}
             <ButtonArrow />
           </a>
