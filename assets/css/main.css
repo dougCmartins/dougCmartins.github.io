@@ -537,8 +537,19 @@ button:focus-visible {
 }
 
 .hscroll__nav:disabled {
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* The intro opens the row, beside the first card */
+.hscroll__intro {
+  flex: none;
+  align-self: center;
+  width: min(300px, 82vw);
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  scroll-snap-align: start;
 }
 
 .experience-card {

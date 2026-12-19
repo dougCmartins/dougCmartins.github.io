@@ -31,7 +31,6 @@
         :label="copy.experience.label"
         :title="copy.experience.title"
         title-id="experience-title"
-        :intro="copy.experience.intro.join(' ')"
       />
     </div>
     <div class="hscroll__frame">
@@ -46,6 +45,7 @@
         <span aria-hidden="true">←</span>
       </button>
       <div id="experience-track" ref="experienceTrack" class="hscroll__track" @scroll.passive="updateEdges">
+        <p class="hscroll__intro lede">{{ copy.experience.intro.join(' ') }}</p>
         <ExperienceCard
           v-for="(job, index) in copy.experience.jobs"
           :key="job.id"
