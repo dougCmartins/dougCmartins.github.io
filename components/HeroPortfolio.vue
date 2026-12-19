@@ -58,8 +58,7 @@
           <p v-for="paragraph in copy.hero.summary" :key="paragraph" class="body">{{ paragraph }}</p>
         </div>
       </div>
-      <!-- The photo follows the mouse like the magnetic buttons -->
-      <div class="portrait" data-magnetic="0.5">
+      <div class="portrait">
         <picture>
           <source
             media="(max-width: 700px)"
@@ -296,7 +295,13 @@ function flakeStyle(flake: Flake) {
   justify-self: end;
   background: linear-gradient(140deg, var(--color-primary-border), rgba(98, 186, 27, 0.1) 60%, var(--color-accent));
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  transition: translate 300ms ease-out;
+}
+
+.portrait picture,
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .portrait img {

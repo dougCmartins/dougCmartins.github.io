@@ -335,8 +335,7 @@ ol {
     background-color var(--duration-color) ease,
     border-color var(--duration-color) ease,
     box-shadow var(--duration-surface) ease,
-    transform var(--duration-transform) ease,
-    translate 200ms ease-out;
+    transform var(--duration-transform) ease;
 }
 
 .button svg {

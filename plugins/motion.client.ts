@@ -142,21 +142,20 @@ export default defineNuxtPlugin((nuxtApp) => {
     counters.forEach(counter => counterObserver?.observe(counter))
   }
 
-  /* Magnetic buttons and tilt cards: bound once per element, only with a mouse. */
+  /* Magnetic menu pill and tilt cards: bound once per element, only with a mouse. */
   function bindPointerEffects() {
     if (!finePointer.matches || reduce.matches) {
       return
     }
-    all('.button, [data-magnetic]').forEach((button) => {
+    all('[data-magnetic]').forEach((button) => {
       if (button.dataset.magneticBound) {
         return
       }
       button.dataset.magneticBound = '1'
       button.addEventListener('pointermove', (event) => {
         const rect = button.getBoundingClientRect()
-        const strength = Number(button.dataset.magnetic) || 1
-        const x = (event.clientX - rect.left - rect.width / 2) * 0.25 * strength
-        const y = (event.clientY - rect.top - rect.height / 2) * 0.35 * strength
+        const x = (event.clientX - rect.left - rect.width / 2) * 0.25
+        const y = (event.clientY - rect.top - rect.height / 2) * 0.35
         button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
       })
       button.addEventListener('pointerleave', () => {
