@@ -154,8 +154,9 @@ export default defineNuxtPlugin((nuxtApp) => {
       button.dataset.magneticBound = '1'
       button.addEventListener('pointermove', (event) => {
         const rect = button.getBoundingClientRect()
-        const x = (event.clientX - rect.left - rect.width / 2) * 0.25
-        const y = (event.clientY - rect.top - rect.height / 2) * 0.35
+        const strength = Number(button.dataset.magnetic) || 1
+        const x = (event.clientX - rect.left - rect.width / 2) * 0.25 * strength
+        const y = (event.clientY - rect.top - rect.height / 2) * 0.35 * strength
         button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`
       })
       button.addEventListener('pointerleave', () => {

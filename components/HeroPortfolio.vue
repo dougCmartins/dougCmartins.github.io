@@ -58,46 +58,27 @@
           <p v-for="paragraph in copy.hero.summary" :key="paragraph" class="body">{{ paragraph }}</p>
         </div>
       </div>
-      <!-- Gold medal: the photo flips to a gold shield on hover and back on leave -->
-      <div class="portrait">
-        <div class="medal">
-          <div class="medal__face medal__face--front">
-            <picture>
-              <source
-                media="(max-width: 700px)"
-                type="image/avif"
-                srcset="/images/douglas-c-martins-640.avif"
-              >
-              <source
-                media="(max-width: 700px)"
-                type="image/webp"
-                srcset="/images/douglas-c-martins-640.webp"
-              >
-              <img
-                src="/images/douglas-c-martins.jpg"
-                width="320"
-                height="320"
-                fetchpriority="high"
-                :alt="copy.hero.portraitAlt"
-              >
-            </picture>
-          </div>
-          <div class="medal__face medal__face--back" aria-hidden="true">
-            <svg class="medal__shield" viewBox="0 0 120 140" focusable="false">
-              <defs>
-                <linearGradient id="shield-gold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff3c4" />
-                  <stop offset="0.35" stop-color="#e9bf55" />
-                  <stop offset="0.7" stop-color="#a8761c" />
-                  <stop offset="1" stop-color="#f6d77c" />
-                </linearGradient>
-              </defs>
-              <path d="M60 4 112 22v40c0 34-22 60-52 74C30 122 8 96 8 62V22Z" fill="url(#shield-gold)" stroke="#6e4c0f" stroke-width="2.5" />
-              <path d="M60 16 100 30v32c0 27-17 48-40 60-23-12-40-33-40-60V30Z" fill="none" stroke="#7a5512" stroke-opacity="0.55" stroke-width="2" />
-              <text x="60" y="80" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="#5c3f0a">DCM</text>
-            </svg>
-          </div>
-        </div>
+      <!-- The photo follows the mouse like the magnetic buttons -->
+      <div class="portrait" data-magnetic="0.5">
+        <picture>
+          <source
+            media="(max-width: 700px)"
+            type="image/avif"
+            srcset="/images/douglas-c-martins-640.avif"
+          >
+          <source
+            media="(max-width: 700px)"
+            type="image/webp"
+            srcset="/images/douglas-c-martins-640.webp"
+          >
+          <img
+            src="/images/douglas-c-martins.jpg"
+            width="320"
+            height="320"
+            fetchpriority="high"
+            :alt="copy.hero.portraitAlt"
+          >
+        </picture>
       </div>
     </div>
     <a class="hero__scroll" href="#stack-marquee" tabindex="-1" aria-hidden="true">{{ copy.hero.scrollHint }} ↓</a>
@@ -308,87 +289,14 @@ function flakeStyle(flake: Flake) {
 
 /* Portrait inside the same geometric hexagon used by the cards */
 .portrait {
-  --hexagon: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  --gold: linear-gradient(135deg, #8a6418, #f6d77c 28%, #b9862a 52%, #fff1bf 68%, #9a6f1e);
-
   position: relative;
   width: 300px;
   aspect-ratio: 1 / 0.9;
+  padding: 2px;
   justify-self: end;
-  perspective: 900px;
-}
-
-.medal {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 900ms cubic-bezier(0.34, 1.4, 0.5, 1);
-}
-
-.portrait:hover .medal {
-  transform: rotateY(180deg);
-}
-
-.medal__face {
-  position: absolute;
-  inset: 0;
-  padding: 4px;
-  background: var(--gold);
-  clip-path: var(--hexagon);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* Light sweep across the gold rim and the photo */
-.medal__face--front::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 236, 170, 0.35) 50%, transparent 65%);
-  background-size: 250% 100%;
-  background-position: 100% 0;
-  content: '';
-  pointer-events: none;
-  transition: background-position 900ms ease;
-}
-
-.portrait:hover .medal__face--front::after {
-  background-position: 0 0;
-}
-
-.medal__face--back {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background:
-    radial-gradient(circle at 35% 30%, #fff4c8, transparent 45%),
-    var(--gold);
-  transform: rotateY(180deg);
-}
-
-.medal__shield {
-  width: 46%;
-  height: auto;
-  filter: drop-shadow(0 6px 10px rgba(70, 45, 5, 0.45));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .medal,
-  .medal__face--front::after {
-    transition: none;
-  }
-}
-
-.portrait picture,
-.portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.portrait picture {
-  overflow: hidden;
-  clip-path: var(--hexagon);
+  background: linear-gradient(140deg, var(--color-primary-border), rgba(98, 186, 27, 0.1) 60%, var(--color-accent));
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  transition: translate 300ms ease-out;
 }
 
 .portrait img {
