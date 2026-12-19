@@ -134,6 +134,11 @@ export type PortfolioCopy = {
     summary: string
     action: string
   }
+  vitals: {
+    label: string
+    hint: string
+    ratings: Record<'good' | 'needs-improvement' | 'poor', string>
+  }
   footer: {
     rights: string
     backToTop: string
@@ -482,6 +487,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       loading: 'Carregando posts anteriores…',
       end: 'Você chegou ao primeiro post.',
     },
+    vitals: {
+      label: 'Desempenho desta visita (Core Web Vitals)',
+      hint: 'Medido agora no seu navegador com a biblioteca web-vitals do Google. O INP aparece depois que você clica ou digita.',
+      ratings: { good: 'bom', 'needs-improvement': 'precisa melhorar', poor: 'ruim' },
+    },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos os direitos reservados.',
       backToTop: 'Voltar ao topo',
@@ -793,6 +803,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       loading: 'Loading older posts…',
       end: 'You reached the first post.',
     },
+    vitals: {
+      label: 'Performance of this visit (Core Web Vitals)',
+      hint: 'Measured right now in your browser with the Google web-vitals library. INP shows up after you click or type.',
+      ratings: { good: 'good', 'needs-improvement': 'needs improvement', poor: 'poor' },
+    },
     footer: {
       rights: '© 2026 Douglas C Martins. All rights reserved.',
       backToTop: 'Back to top',
@@ -1103,6 +1118,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       empty: 'Todavía no hay posts publicados.',
       loading: 'Cargando posts anteriores…',
       end: 'Llegaste al primer post.',
+    },
+    vitals: {
+      label: 'Rendimiento de esta visita (Core Web Vitals)',
+      hint: 'Medido ahora en tu navegador con la biblioteca web-vitals de Google. El INP aparece después de que hagas clic o escribas.',
+      ratings: { good: 'bueno', 'needs-improvement': 'necesita mejorar', poor: 'malo' },
     },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos los derechos reservados.',

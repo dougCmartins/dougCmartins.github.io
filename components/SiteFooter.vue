@@ -6,6 +6,10 @@
       <VisitCounter />
       <NuxtLink class="link-underline" to="/#top">{{ copy.footer.backToTop }}</NuxtLink>
     </div>
+    <!-- Core Web Vitals of this visit, measured in the visitor's browser -->
+    <div class="content-width">
+      <PageVitals />
+    </div>
   </footer>
 </template>
 
