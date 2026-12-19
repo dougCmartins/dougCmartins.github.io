@@ -1,0 +1,251 @@
+{
+  "slug": "busca-semantica",
+  "title": "Sua busca procura palavras, não significado !!",
+  "excerpt": "Como embeddings, similaridade de cosseno e ranking top-k fazem o RAG achar o trecho certo mesmo quando a pergunta usa outras palavras.",
+  "date": "2026-12-01",
+  "readingMinutes": 3,
+  "tags": [
+    "InteligenciaArtificial",
+    "BuscaSemantica",
+    "Embeddings",
+    "RAG",
+    "BancoVetorial",
+    "MachineLearning",
+    "EngenhariaDeSoftware",
+    "FullStack"
+  ],
+  "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533500806864736257/",
+  "sections": [
+    {
+      "label": "Fundamentos de IA · RAG",
+      "heading": "Buscar palavra não é buscar significado.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A busca por palavras-chave conta termos iguais. Se a pergunta usa outras palavras, ela pode trazer o trecho errado ou nem achar o certo. A busca semântica compara o sentido do texto, e é ela que alimenta o RAG que responde sobre os seus documentos."
+        },
+        {
+          "type": "subheading",
+          "text": "Mesma dúvida, palavras diferentes"
+        },
+        {
+          "type": "paragraph",
+          "text": "pergunta"
+        },
+        {
+          "type": "code",
+          "text": "\"Posso encostar o braço na bola?\""
+        },
+        {
+          "type": "paragraph",
+          "text": "trecho do documento"
+        },
+        {
+          "type": "code",
+          "text": "\"É infração tocar a bola com a mão ou o braço.\""
+        },
+        {
+          "type": "paragraph",
+          "text": "palavra-chave\"encostar\" ≠ \"tocar\", \"infração\" nem aparece na pergunta. O trecho perde para outros que repetem \"bola\"."
+        },
+        {
+          "type": "paragraph",
+          "text": "semânticaOs dois falam de contato do braço com a bola. Vetores próximos: o trecho vem no topo."
+        },
+        {
+          "type": "note",
+          "text": "ilustrativo"
+        }
+      ]
+    },
+    {
+      "label": "Como funciona · 3 passos",
+      "heading": "Texto vira vetor, vetor vira distância, distância vira ranking",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Embedding"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada chunk do documento e a pergunta viram uma lista de números (um vetor). O modelo foi treinado para que textos com sentido parecido fiquem com vetores parecidos."
+        },
+        {
+          "type": "note",
+          "text": "\"tocar o braço\" → [0,12 · −0,48 · 0,33 …]"
+        },
+        {
+          "type": "subheading",
+          "text": "Comparação"
+        },
+        {
+          "type": "paragraph",
+          "text": "O banco vetorial mede a semelhança entre o vetor da pergunta e os vetores dos chunks já indexados, usando uma métrica como cosseno ou distância euclidiana."
+        },
+        {
+          "type": "note",
+          "text": "pergunta × N chunks → N notas"
+        },
+        {
+          "type": "subheading",
+          "text": "Ranking (top-k)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Os mais próximos voltam ordenados. O parâmetro k define quantos: k=3 entrega os 3 trechos mais parecidos para o LLM montar a resposta."
+        },
+        {
+          "type": "note",
+          "text": "k = 3 → 3 chunks no contexto"
+        },
+        {
+          "type": "callout",
+          "text": "⚠️ Detalhe que quebra muita busca: pergunta e chunks precisam passar pelo mesmo modelo de embedding. Trocou o modelo, reindexa tudo. Vetores de modelos diferentes não são comparáveis."
+        }
+      ]
+    },
+    {
+      "label": "Métricas de similaridade",
+      "heading": "Distância em linha reta ou ângulo entre as setas?",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Distância euclidiana"
+        },
+        {
+          "type": "note",
+          "text": "quanto menor, mais parecidos"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mede a linha reta entre as pontas dos dois vetores. Ela depende do tamanho (a norma) de cada vetor: dois vetores na mesma direção, mas com comprimentos diferentes, ficam longe mesmo falando do mesmo assunto."
+        },
+        {
+          "type": "code",
+          "text": "d(A,B) = √Σ (Aᵢ − Bᵢ)²"
+        },
+        {
+          "type": "paragraph",
+          "text": "mesma direção, mas distância grande"
+        },
+        {
+          "type": "subheading",
+          "text": "Similaridade de cosseno"
+        },
+        {
+          "type": "note",
+          "text": "quanto mais perto de 1, mais parecidos"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mede o ângulo entre os vetores e ignora o tamanho. Duas setas apontando para o mesmo lado têm cosseno alto, mesmo que uma seja bem mais comprida."
+        },
+        {
+          "type": "code",
+          "text": "cos(A,B) = A · B / (‖A‖ · ‖B‖)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "1",
+              "mesma direção, sentido muito parecido"
+            ],
+            [
+              "0",
+              "perpendiculares, sem relação"
+            ],
+            [
+              "−1",
+              "direções opostas (raro com embeddings de texto)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Na prática: muitos modelos já entregam vetores normalizados (comprimento 1). Nesse caso, euclidiana e cosseno dão o mesmo ranking. Confira a métrica configurada no banco vetorial e a recomendada pelo modelo."
+        }
+      ]
+    },
+    {
+      "label": "Cuidados · onde a busca erra",
+      "heading": "A resposta do RAG só é boa se a busca trouxer o trecho certo.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Termo exato"
+        },
+        {
+          "type": "paragraph",
+          "text": "Código de erro, SKU, nome próprio: palavra-chave ainda ganha. Busca híbrida junta as duas."
+        },
+        {
+          "type": "subheading",
+          "text": "Chunk mal cortado"
+        },
+        {
+          "type": "paragraph",
+          "text": "Trecho que separa a regra da exceção gera vetor sem sentido completo."
+        },
+        {
+          "type": "subheading",
+          "text": "k na medida"
+        },
+        {
+          "type": "paragraph",
+          "text": "k pequeno perde contexto; k grande enche o prompt de ruído e custa tokens."
+        },
+        {
+          "type": "subheading",
+          "text": "Parecido ≠ correto"
+        },
+        {
+          "type": "paragraph",
+          "text": "Similaridade mede proximidade de sentido, não verdade. Avalie com perguntas reais."
+        },
+        {
+          "type": "callout",
+          "text": "⚠️ O LLM responde, mas a busca decide o que ele lê. Antes de trocar de modelo, olhe os chunks que chegam no contexto."
+        }
+      ]
+    },
+    {
+      "label": "Como decidir na prática",
+      "heading": "Não decida no escuro. Meça antes de trocar.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Conjunto de teste"
+        },
+        {
+          "type": "paragraph",
+          "text": "30 a 50 perguntas reais, cada uma com a resposta esperada e o documento onde ela está."
+        },
+        {
+          "type": "subheading",
+          "text": "Meça o recall@k"
+        },
+        {
+          "type": "paragraph",
+          "text": "Em quantos % das perguntas o documento certo aparece entre os k resultados. Esse é o número que importa."
+        },
+        {
+          "type": "subheading",
+          "text": "Mude uma coisa e meça de novo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Métrica, modelo de embedding ou tamanho do chunk. Fica o que melhora o número para a sua base."
+        },
+        {
+          "type": "subheading",
+          "text": "🎯 Resumindo: comece por busca híbrida + filtros de permissão + conjunto de teste."
+        },
+        {
+          "type": "paragraph",
+          "text": "Só depois ajuste modelo e métrica, guiado pelos números. E você, já mediu a busca do seu RAG ou ajusta no feeling? Conta nos comentários."
+        }
+      ]
+    }
+  ]
+}
