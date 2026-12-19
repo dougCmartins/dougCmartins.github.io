@@ -20,7 +20,6 @@
     </div>
     <div class="experience-card__body">
       <div class="experience-card__head">
-        <CompanyIcon :company="job.id" />
         <h3 class="experience-card__company">{{ job.company }}</h3>
         <span class="experience-card__arrow" aria-hidden="true">→</span>
       </div>

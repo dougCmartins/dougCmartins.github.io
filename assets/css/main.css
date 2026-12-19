@@ -607,10 +607,6 @@ button:focus-visible {
   color: var(--color-accent);
 }
 
-.experience-card {
-  --icon-size: 44px;
-}
-
 .experience-card__media {
   flex: none;
   aspect-ratio: 16 / 7;
