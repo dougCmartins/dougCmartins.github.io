@@ -139,6 +139,10 @@ export type PortfolioCopy = {
     hint: string
     ratings: Record<'good' | 'needs-improvement' | 'poor', string>
   }
+  visits: {
+    label: string
+    dashboard: string
+  }
   footer: {
     rights: string
     backToTop: string
@@ -492,6 +496,10 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       hint: 'Medido agora no seu navegador com a biblioteca web-vitals do Google. O INP aparece depois que você clica ou digita.',
       ratings: { good: 'bom', 'needs-improvement': 'precisa melhorar', poor: 'ruim' },
     },
+    visits: {
+      label: 'Visitas reais ao site:',
+      dashboard: 'Ver de onde vêm os visitantes',
+    },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos os direitos reservados.',
       backToTop: 'Voltar ao topo',
@@ -808,6 +816,10 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       hint: 'Measured right now in your browser with the Google web-vitals library. INP shows up after you click or type.',
       ratings: { good: 'good', 'needs-improvement': 'needs improvement', poor: 'poor' },
     },
+    visits: {
+      label: 'Real visits to the site:',
+      dashboard: 'See where visitors come from',
+    },
     footer: {
       rights: '© 2026 Douglas C Martins. All rights reserved.',
       backToTop: 'Back to top',
@@ -1123,6 +1135,10 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       label: 'Rendimiento de esta visita (Core Web Vitals)',
       hint: 'Medido ahora en tu navegador con la biblioteca web-vitals de Google. El INP aparece después de que hagas clic o escribas.',
       ratings: { good: 'bueno', 'needs-improvement': 'necesita mejorar', poor: 'malo' },
+    },
+    visits: {
+      label: 'Visitas reales al sitio:',
+      dashboard: 'Ver de dónde vienen los visitantes',
     },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos los derechos reservados.',

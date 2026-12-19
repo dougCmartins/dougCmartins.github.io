@@ -25,6 +25,7 @@ export default defineNuxtConfig({
     public: {
       siteUrl,
       rumEndpoint: process.env.NUXT_PUBLIC_RUM_ENDPOINT || '',
+      goatcounterCode: process.env.NUXT_PUBLIC_GOATCOUNTER_CODE ?? 'dougcmartins',
     },
   },
   typescript: {
