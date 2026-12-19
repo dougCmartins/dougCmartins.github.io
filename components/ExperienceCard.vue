@@ -5,9 +5,22 @@
       <span class="experience-card__index">{{ position }}</span>
       <span class="experience-card__period">{{ job.period }}</span>
     </div>
-    <CompanyIcon :company="job.id" />
+    <!-- Same hexagon frame and green-to-orange border as the hero portrait -->
+    <div class="experience-card__media">
+      <img
+        :src="job.shotSmall"
+        :srcset="`${job.shotSmall} 640w, ${job.shot} 1024w`"
+        sizes="(max-width: 900px) 82vw, 440px"
+        width="640"
+        height="311"
+        :alt="job.shotAlt"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
     <div class="experience-card__body">
       <div class="experience-card__head">
+        <CompanyIcon :company="job.id" />
         <h3 class="experience-card__company">{{ job.company }}</h3>
         <span class="experience-card__arrow" aria-hidden="true">→</span>
       </div>
