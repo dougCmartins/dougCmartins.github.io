@@ -54,3 +54,18 @@ export function formatPostDate(isoDate: string, locale: string): string {
 export function readingTimeLabel(template: string, minutes: number): string {
   return template.replace('{minutes}', String(minutes))
 }
+
+export type ArticleStat = { value: string, label: string }
+
+/** Numbers shown in the counter cards at the top of a post, all taken from the post itself. */
+export function articleStats(
+  post: Pick<BlogPost, 'readingMinutes' | 'sections'>,
+  labels: { minutes: string, parts: string, highlights: string },
+): ArticleStat[] {
+  const highlights = post.sections.flatMap(section => section.blocks).filter(block => block.type === 'callout').length
+  return [
+    { value: String(post.readingMinutes), label: labels.minutes },
+    { value: String(post.sections.length), label: labels.parts },
+    { value: String(highlights), label: labels.highlights },
+  ]
+}

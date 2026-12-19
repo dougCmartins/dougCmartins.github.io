@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
-import { BLOG_FIRST_CURSOR, feedCursors, findPost, followingPost, formatPostDate, paginatePosts, readingTimeLabel, sortPostsByDate, toSummary } from '~/utils/blog'
+import { BLOG_FIRST_CURSOR, articleStats, feedCursors, findPost, followingPost, formatPostDate, paginatePosts, readingTimeLabel, sortPostsByDate, toSummary } from '~/utils/blog'
 import type { BlogPost } from '~/types/blog'
 
 function post(slug: string, date: string): BlogPost {
@@ -188,5 +188,29 @@ describe('content/blog', () => {
     // Assert
     expect(files.length).toBeGreaterThan(0)
     expect(invalid).toEqual([])
+  })
+})
+
+describe('articleStats', () => {
+  it('counts reading minutes, sections and callouts of the post', () => {
+    // Arrange
+    const post = {
+      readingMinutes: 3,
+      sections: [
+        { label: 'a', heading: 'A', blocks: [{ type: 'paragraph' as const, text: 'x' }, { type: 'callout' as const, text: 'y' }] },
+        { label: 'b', heading: 'B', blocks: [{ type: 'callout' as const, text: 'z' }] },
+      ],
+    }
+    const labels = { minutes: 'min', parts: 'parts', highlights: 'highlights' }
+
+    // Act
+    const stats = articleStats(post, labels)
+
+    // Assert
+    expect(stats).toEqual([
+      { value: '3', label: 'min' },
+      { value: '2', label: 'parts' },
+      { value: '2', label: 'highlights' },
+    ])
   })
 })

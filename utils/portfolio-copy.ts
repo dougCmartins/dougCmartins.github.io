@@ -155,6 +155,7 @@ export type PortfolioCopy = {
     continueReading: string
     back: string
     readingTime: string
+    stats: { minutes: string, parts: string, highlights: string }
     viewOnLinkedin: string
     contentLanguage: string
     empty: string
@@ -466,6 +467,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Continuar lendo',
       back: 'Voltar para o blog',
       readingTime: '{minutes} min de leitura',
+      stats: { minutes: 'min de leitura', parts: 'partes no artigo', highlights: 'destaques para guardar' },
       viewOnLinkedin: 'Ver no LinkedIn',
       contentLanguage: '',
       empty: 'Nenhum post publicado ainda.',
@@ -772,6 +774,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Keep reading',
       back: 'Back to the blog',
       readingTime: '{minutes} min read',
+      stats: { minutes: 'min read', parts: 'parts in the article', highlights: 'key takeaways' },
       viewOnLinkedin: 'View on LinkedIn',
       contentLanguage: 'Posts are written in Portuguese.',
       empty: 'No posts published yet.',
@@ -1078,6 +1081,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Seguir leyendo',
       back: 'Volver al blog',
       readingTime: '{minutes} min de lectura',
+      stats: { minutes: 'min de lectura', parts: 'partes del artículo', highlights: 'puntos para recordar' },
       viewOnLinkedin: 'Ver en LinkedIn',
       contentLanguage: 'Los posts están escritos en portugués.',
       empty: 'Todavía no hay posts publicados.',

@@ -1459,9 +1459,20 @@ button:focus-visible {
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 44px);
+  font-size: clamp(36px, 6vw, 64px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.blog-article__lede {
+  max-width: 30ch;
+  margin-top: 56px;
+  font-size: clamp(24px, 3.2vw, 38px);
+}
+
+.blog-article__stats {
+  margin-top: 48px;
 }
 
 .article-section .code-divider {
@@ -1469,19 +1480,22 @@ button:focus-visible {
 }
 
 .article-heading {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 28px);
+  font-size: clamp(28px, 3.8vw, 44px);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .article-subheading {
-  margin: 28px 0 10px;
+  margin: 32px 0 10px;
   color: var(--color-text);
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: 21px;
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .article-paragraph {
@@ -1498,23 +1512,27 @@ button:focus-visible {
   font-size: 13px;
 }
 
+/* Callout: highlight card, same family as the bento cards */
 .article-callout {
-  margin: 20px 0;
-  padding: 16px 20px;
+  margin: 28px 0;
+  padding: 28px;
   border: 1px solid var(--color-primary-line);
-  border-radius: var(--radius-card);
-  background: var(--color-primary-soft);
-  color: var(--color-text-body);
-  font-size: 15px;
-  line-height: 1.7;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #1c3a10, var(--color-card) 75%);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
 .article-code {
   margin: 20px 0;
-  padding: 16px 20px;
+  padding: 20px 24px;
   overflow-x: auto;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
+  border-radius: 20px;
   background: var(--color-card);
   color: var(--color-text-body);
   font-family: var(--font-mono);
@@ -1533,28 +1551,44 @@ button:focus-visible {
   line-height: 1.65;
 }
 
+/* Flow: each step is a counter card, like the stats grid */
 .article-flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin: 24px 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-line);
+  counter-reset: flow;
 }
 
 .article-flow li {
-  padding: 6px 12px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-card);
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 20px;
+  background: var(--color-canvas);
   color: var(--color-text-body);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.45;
+  counter-increment: flow;
 }
 
-.article-flow li + li::before {
-  content: "→";
-  margin-right: 8px;
+.article-flow li::before {
+  content: counter(flow, decimal-leading-zero);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.article-flow li:last-child::before {
   color: var(--color-primary-text);
 }
 
@@ -1562,7 +1596,7 @@ button:focus-visible {
   margin: 20px 0;
   overflow-x: auto;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
+  border-radius: 20px;
 }
 
 .article-table table {
@@ -1606,5 +1640,25 @@ button:focus-visible {
   .hover-lift:hover,
   .button:hover {
     transform: none;
+  }
+}
+
+/* Post counters stay in one row on small screens, so the article starts sooner */
+@media (max-width: 900px) {
+  .blog-article__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .blog-article__stats .stats__item {
+    padding: 18px 14px;
+  }
+
+  .blog-article__stats .stats__value {
+    font-size: 40px;
+  }
+
+  .blog-article__stats .stats__label {
+    font-size: 13px;
+    line-height: 1.35;
   }
 }
