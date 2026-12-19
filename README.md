@@ -22,7 +22,7 @@ O botão Baixar CV serve o PDF em `/cv/Douglas_da_Cruz_Martins.pdf` (fonte edit�
 
 ## Design
 
-O visual segue o projeto Lovable [terminal-talent-atlas](https://github.com/dougCmartins/terminal-talent-atlas): tema escuro de terminal, grelha de fundo, rótulos `// Secção` e `/* */`, cards com elevação no hover e páginas dinâmicas. As cores continuam as do portfólio: canvas `#080808`, verde `#3f8e00`/`#62ba1b` e laranja `#ffa217`. Títulos em Raleway, rótulos em IBM Plex Mono e texto corrido na fonte do sistema.
+O visual segue o projeto Lovable [terminal-talent-atlas](https://github.com/dougCmartins/terminal-talent-atlas): tema escuro de terminal, grelha de fundo, rótulos `// Secção` e `/* */`, cards com elevação no hover e páginas dinâmicas. As cores continuam as do portfólio: canvas `#080808`, verde `#3f8e00`/`#62ba1b` e laranja `#ffa217`. Títulos e texto em Space Grotesk, rótulos em JetBrains Mono, com efeitos de movimento inspirados no método das 6 camadas (fundo, grade, tipografia, mídia, movimento e interação).
 
 A galeria do design system abre direto no navegador em `design-system/portfolio/index.html` e usa o mesmo `assets/css/main.css` da página publicada. As decisões ficam em `design-system/.art-director/`.
 

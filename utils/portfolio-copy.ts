@@ -73,6 +73,7 @@ export type PortfolioCopy = {
   }
   hero: {
     availability: string
+    scrollHint: string
     location: string
     name: string
     role: string
@@ -90,6 +91,7 @@ export type PortfolioCopy = {
     title: readonly string[]
     paragraphs: readonly string[]
     focus: readonly string[]
+    stats: readonly { value: string, label: string }[]
   }
   experience: {
     label: string
@@ -99,6 +101,8 @@ export type PortfolioCopy = {
     impactLabel: string
     readMore: string
     readLess: string
+    previous: string
+    next: string
     jobs: readonly JobCopy[]
   }
   stack: {
@@ -108,6 +112,8 @@ export type PortfolioCopy = {
     groups: readonly string[]
     observability: string
     aiTools: readonly string[]
+    coreLabel: string
+    workedLabel: string
   }
   education: {
     label: string
@@ -127,6 +133,15 @@ export type PortfolioCopy = {
     title: readonly string[]
     summary: string
     action: string
+  }
+  vitals: {
+    label: string
+    hint: string
+    ratings: Record<'good' | 'needs-improvement' | 'poor', string>
+  }
+  visits: {
+    label: string
+    dashboard: string
   }
   footer: {
     rights: string
@@ -153,6 +168,7 @@ export type PortfolioCopy = {
     continueReading: string
     back: string
     readingTime: string
+    stats: { minutes: string, parts: string, highlights: string }
     viewOnLinkedin: string
     contentLanguage: string
     empty: string
@@ -199,6 +215,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Disponível para vagas remotas',
+      scrollHint: 'Role',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
       role: 'Desenvolvedor PHP Sênior · Laravel e Vue.js.',
@@ -223,6 +240,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'Meu foco é identificar a causa dos problemas e entregar soluções que gerem resultados concretos. Uno visão de negócio e análise técnica para priorizar soluções e valorizo a colaboração, a troca de conhecimento e a qualidade do código entregue.',
       ],
       focus: ['Performance', 'Filas e pagamentos', 'Segurança'],
+      stats: [
+        { value: '9', label: 'anos em desenvolvimento web' },
+        { value: '6', label: 'anos no ecossistema Locaweb/LWSA' },
+        { value: '12 mil+', label: 'mensagens normalizadas no RabbitMQ' },
+      ],
     },
     experience: {
       label: 'Experiência',
@@ -231,6 +253,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Desafio',
       impactLabel: 'Resultados',
       readMore: 'Ler mais',
+      previous: 'Experiência anterior',
+      next: 'Próxima experiência',
       readLess: 'Ler menos',
       jobs: [
         {
@@ -396,6 +420,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Linguagens e frameworks', 'Dados e infraestrutura', 'Práticas e ferramentas'],
       observability: 'Observabilidade',
       aiTools: ['IA generativa', 'Engenharia de prompts'],
+      coreLabel: 'Domino e uso no dia a dia',
+      workedLabel: 'Já entreguei projetos com',
     },
     education: {
       label: 'Formação',
@@ -458,11 +484,21 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Continuar lendo',
       back: 'Voltar para o blog',
       readingTime: '{minutes} min de leitura',
+      stats: { minutes: 'min de leitura', parts: 'partes no artigo', highlights: 'destaques para guardar' },
       viewOnLinkedin: 'Ver no LinkedIn',
       contentLanguage: '',
       empty: 'Nenhum post publicado ainda.',
       loading: 'Carregando posts anteriores…',
       end: 'Você chegou ao primeiro post.',
+    },
+    vitals: {
+      label: 'Desempenho desta visita (Core Web Vitals)',
+      hint: 'Medido agora no seu navegador com a biblioteca web-vitals do Google. O INP aparece depois que você clica ou digita.',
+      ratings: { good: 'bom', 'needs-improvement': 'precisa melhorar', poor: 'ruim' },
+    },
+    visits: {
+      label: 'Visitas reais ao site:',
+      dashboard: 'Ver de onde vêm os visitantes',
     },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos os direitos reservados.',
@@ -499,6 +535,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Available for remote roles',
+      scrollHint: 'Scroll',
       location: 'Marília, SP · Remote',
       name: 'Douglas C Martins',
       role: 'Senior PHP Developer · Laravel and Vue.js.',
@@ -523,6 +560,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'My focus is finding the root cause of problems and delivering solutions with concrete results. I combine business vision and technical analysis to prioritize, and I value collaboration, knowledge sharing, and the quality of the code I ship.',
       ],
       focus: ['Performance', 'Queues and payments', 'Security'],
+      stats: [
+        { value: '9', label: 'years in web development' },
+        { value: '6', label: 'years in the Locaweb/LWSA ecosystem' },
+        { value: '12k+', label: 'RabbitMQ messages normalized' },
+      ],
     },
     experience: {
       label: 'Experience',
@@ -531,6 +573,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Challenge',
       impactLabel: 'Results',
       readMore: 'Read more',
+      previous: 'Previous role',
+      next: 'Next role',
       readLess: 'Read less',
       jobs: [
         {
@@ -696,6 +740,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Languages & frameworks', 'Data & infrastructure', 'Practices & tools'],
       observability: 'Observability',
       aiTools: ['Generative AI', 'Prompt engineering'],
+      coreLabel: 'Daily drivers I master',
+      workedLabel: 'Shipped projects with',
     },
     education: {
       label: 'Education',
@@ -758,11 +804,21 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Keep reading',
       back: 'Back to the blog',
       readingTime: '{minutes} min read',
+      stats: { minutes: 'min read', parts: 'parts in the article', highlights: 'key takeaways' },
       viewOnLinkedin: 'View on LinkedIn',
       contentLanguage: 'Posts are written in Portuguese.',
       empty: 'No posts published yet.',
       loading: 'Loading older posts…',
       end: 'You reached the first post.',
+    },
+    vitals: {
+      label: 'Performance of this visit (Core Web Vitals)',
+      hint: 'Measured right now in your browser with the Google web-vitals library. INP shows up after you click or type.',
+      ratings: { good: 'good', 'needs-improvement': 'needs improvement', poor: 'poor' },
+    },
+    visits: {
+      label: 'Real visits to the site:',
+      dashboard: 'See where visitors come from',
     },
     footer: {
       rights: '© 2026 Douglas C Martins. All rights reserved.',
@@ -799,6 +855,7 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
     },
     hero: {
       availability: 'Disponible para vacantes remotas',
+      scrollHint: 'Desliza',
       location: 'Marília, SP · Remoto',
       name: 'Douglas C Martins',
       role: 'Desarrollador PHP Sénior · Laravel y Vue.js.',
@@ -823,6 +880,11 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
         'Mi foco es identificar la causa de los problemas y entregar soluciones con resultados concretos. Uno visión de negocio y análisis técnico para priorizar soluciones y valoro la colaboración, el intercambio de conocimiento y la calidad del código entregado.',
       ],
       focus: ['Rendimiento', 'Colas y pagos', 'Seguridad'],
+      stats: [
+        { value: '9', label: 'años en desarrollo web' },
+        { value: '6', label: 'años en el ecosistema Locaweb/LWSA' },
+        { value: '12 mil+', label: 'mensajes normalizados en RabbitMQ' },
+      ],
     },
     experience: {
       label: 'Experiencia',
@@ -831,6 +893,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       challengeLabel: 'Desafío',
       impactLabel: 'Resultados',
       readMore: 'Leer más',
+      previous: 'Experiencia anterior',
+      next: 'Siguiente experiencia',
       readLess: 'Leer menos',
       jobs: [
         {
@@ -996,6 +1060,8 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       groups: ['Lenguajes y frameworks', 'Datos e infraestructura', 'Prácticas y herramientas'],
       observability: 'Observabilidad',
       aiTools: ['IA generativa', 'Ingeniería de prompts'],
+      coreLabel: 'Domino y uso a diario',
+      workedLabel: 'Ya entregué proyectos con',
     },
     education: {
       label: 'Formación',
@@ -1058,11 +1124,21 @@ export const portfolioCopy: Record<PortfolioLocale, PortfolioCopy> = {
       continueReading: 'Seguir leyendo',
       back: 'Volver al blog',
       readingTime: '{minutes} min de lectura',
+      stats: { minutes: 'min de lectura', parts: 'partes del artículo', highlights: 'puntos para recordar' },
       viewOnLinkedin: 'Ver en LinkedIn',
       contentLanguage: 'Los posts están escritos en portugués.',
       empty: 'Todavía no hay posts publicados.',
       loading: 'Cargando posts anteriores…',
       end: 'Llegaste al primer post.',
+    },
+    vitals: {
+      label: 'Rendimiento de esta visita (Core Web Vitals)',
+      hint: 'Medido ahora en tu navegador con la biblioteca web-vitals de Google. El INP aparece después de que hagas clic o escribas.',
+      ratings: { good: 'bueno', 'needs-improvement': 'necesita mejorar', poor: 'malo' },
+    },
+    visits: {
+      label: 'Visitas reales al sitio:',
+      dashboard: 'Ver de dónde vienen los visitantes',
     },
     footer: {
       rights: '© 2026 Douglas C Martins. Todos los derechos reservados.',

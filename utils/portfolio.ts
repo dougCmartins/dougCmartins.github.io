@@ -13,10 +13,16 @@ export const contact = {
 
 export const currentStack = ['PHP 8', 'Laravel', 'Vue.js', 'Nuxt', 'MySQL', 'RabbitMQ', 'Redis', 'Claude', 'Cursor'] as const
 
+/* Two levels for recruiters: what I use every day and what I have shipped with in past roles. */
+export const stackMastery = {
+  core: ['PHP 8', 'Laravel', 'Vue.js 3', 'Nuxt', 'JavaScript', 'TypeScript', 'MySQL', 'RabbitMQ', 'Redis', 'APIs REST', 'Pinia', 'Tailwind', 'Docker', 'Git', 'Claude Code', 'Cursor'],
+  worked: ['PostgreSQL', 'Directus', 'Node.js', 'Angular', 'JSON:API', 'Pest', 'Vitest', 'Jest', 'Playwright', 'Datadog', 'New Relic', 'GA4', 'Bootstrap', 'CI/CD'],
+} as const
+
 export const stackGroupItems = [
-  ['PHP 8', 'Laravel', 'JavaScript', 'Vue.js 3', 'Nuxt (SSR)', 'Pinia', 'vue-i18n', 'Node.js', 'HTML5', 'CSS3', 'Tailwind', 'Bootstrap'],
-  ['MySQL', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Docker', 'Git'],
-  ['APIs REST', 'JSON:API', 'DDD', 'Clean Code', 'Strangler Fig', 'New Relic', 'Datadog RUM', 'Core Web Vitals', 'Pest', 'Jest', 'Playwright', 'OWASP', '2FA', 'ACL', 'CI/CD', 'Vite', 'Claude', 'Cursor'],
+  ['PHP 8', 'Laravel', 'JavaScript', 'TypeScript', 'Vue.js 3', 'Nuxt 4 (SSR)', 'Pinia', 'vue-i18n', 'Node.js', 'Angular', 'HTML5', 'CSS3', 'Tailwind', 'Bootstrap'],
+  ['MySQL', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Directus (headless CMS)', 'Docker', 'Git'],
+  ['APIs REST', 'JSON:API', 'DDD', 'Clean Code', 'Strangler Fig', 'New Relic', 'Datadog RUM', 'Core Web Vitals', 'Pest', 'Vitest', 'Jest', 'Playwright', 'GA4', 'OWASP', '2FA', 'ACL', 'CI/CD', 'Vite', 'Claude', 'Cursor'],
 ] as const
 
 export const experienceStacks = {

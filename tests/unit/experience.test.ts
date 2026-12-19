@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findJob, jobHighlights, nextJob } from '~/utils/experience'
+import { bentoSpans, findJob, jobHighlights, nextJob } from '~/utils/experience'
 import { portfolioCopy, portfolioLocales } from '~/utils/portfolio-copy'
 import { experienceMedia } from '~/utils/portfolio'
 
@@ -107,5 +107,18 @@ describe('experience routes', () => {
     for (const ids of jobIdsByLocale) {
       expect([...ids].sort()).toEqual([...routeIds].sort())
     }
+  })
+})
+
+describe('bentoSpans', () => {
+  it('fills every row of a 3-column grid', () => {
+    // Arrange
+    const totals = [1, 2, 3, 4, 5, 6]
+
+    // Act
+    const layouts = totals.map(total => bentoSpans(total))
+
+    // Assert
+    expect(layouts).toEqual([[3], [2, 1], [2, 1, 3], [2, 1, 1, 2], [2, 1, 1, 2, 3], [2, 1, 1, 2, 2, 1]])
   })
 })

@@ -25,6 +25,7 @@ export default defineNuxtConfig({
     public: {
       siteUrl,
       rumEndpoint: process.env.NUXT_PUBLIC_RUM_ENDPOINT || '',
+      goatcounterCode: process.env.NUXT_PUBLIC_GOATCOUNTER_CODE ?? 'dougcmartins',
     },
   },
   typescript: {
@@ -62,14 +63,7 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.png' },
         {
           rel: 'preload',
-          href: '/fonts/ibm-plex-mono-latin-400.woff2',
-          as: 'font',
-          type: 'font/woff2',
-          crossorigin: '',
-        },
-        {
-          rel: 'preload',
-          href: '/fonts/raleway-latin-800.woff2',
+          href: '/fonts/space-grotesk-latin-var.woff2',
           as: 'font',
           type: 'font/woff2',
           crossorigin: '',
@@ -80,7 +74,7 @@ export default defineNuxtConfig({
           children: `
            html{scroll-behavior:smooth;}
             body {
-              font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-family: "Space Grotesk", "Space Grotesk Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
               margin: 0 !important;
               box-sizing: border-box !important;
               background: #080808;

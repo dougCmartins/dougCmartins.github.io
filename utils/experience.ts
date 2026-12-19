@@ -39,3 +39,26 @@ export function jobHighlights(job: JobLike, limit = 2): JobHighlight[] {
   }
   return highlights.slice(0, limit)
 }
+
+export type BentoSpan = 1 | 2 | 3
+
+/**
+ * Column spans for a 3-column bento grid: alternates wide and narrow boxes
+ * and stretches the last box so the final row never leaves a gap.
+ */
+export function bentoSpans(total: number, columns = 3): BentoSpan[] {
+  const pattern: BentoSpan[] = [2, 1, 1, 2]
+  const spans = Array.from({ length: total }, (_, index) => pattern[index % pattern.length])
+  let used = 0
+  spans.forEach((span, index) => {
+    const isLast = index === spans.length - 1
+    if (used + span > columns) {
+      used = 0
+    }
+    if (isLast) {
+      spans[index] = (columns - used) as BentoSpan
+    }
+    used = (used + spans[index]) % columns
+  })
+  return spans
+}
