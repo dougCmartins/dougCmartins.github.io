@@ -5,7 +5,7 @@
       <nav class="nav" :aria-label="copy.nav.main">
         <NuxtLink v-for="link in links" :key="link.hash" class="nav__link link-underline" :to="`/${link.hash}`">{{ link.label }}</NuxtLink>
       </nav>
-      <NuxtLink class="nav__link nav__link--blog link-underline" to="/blog" active-class="is-active">{{ copy.nav.blog }}</NuxtLink>
+      <NuxtLink class="nav-cta" to="/blog" active-class="is-active" data-magnetic>{{ copy.nav.blog }}</NuxtLink>
       <div class="nav-social">
         <a :href="contact.linkedin" target="_blank" rel="noreferrer" :aria-label="copy.hero.linkedin">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -189,8 +189,32 @@ onBeforeUnmount(() => {
   transition: color var(--duration-color) ease;
 }
 
-.nav__link--blog {
-  margin-left: 4px;
+/* Blog call to action: white pill with the magnetic effect, as in the concept nav */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: #111111;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-color) ease,
+    color var(--duration-color) ease,
+    box-shadow var(--duration-surface) ease,
+    translate 200ms ease-out;
+}
+
+.nav-cta:hover,
+.nav-cta.is-active {
+  background: var(--color-primary-border);
+  color: #0b1a03;
+  box-shadow: 0 8px 22px rgba(98, 186, 27, 0.35);
 }
 
 .nav__link:hover,
@@ -299,13 +323,21 @@ onBeforeUnmount(() => {
     overflow-x: auto;
   }
 
-  .nav__link--blog {
+  .site-bar {
+    column-gap: 12px;
+  }
+
+  .nav-cta {
+    height: 30px;
     margin-left: auto;
+    padding: 0 14px;
+    font-size: 13px;
   }
 
   .nav-social {
     padding-left: 0;
     border-left: 0;
+    gap: 4px;
   }
 }
 </style>
