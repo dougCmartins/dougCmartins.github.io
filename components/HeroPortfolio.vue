@@ -326,7 +326,7 @@ function flakeStyle(flake: Flake) {
   position: relative;
   z-index: 1;
   overflow: hidden;
-  padding: 20px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--color-line);
   background: rgba(17, 17, 17, 0.85);
 }
@@ -336,7 +336,7 @@ function flakeStyle(flake: Flake) {
   gap: 48px;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(26px, 4vw, 46px);
+  font-size: clamp(20px, 2.6vw, 32px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
