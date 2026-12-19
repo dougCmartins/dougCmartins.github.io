@@ -1680,3 +1680,12 @@ button:focus-visible {
   white-space: nowrap;
   border: 0;
 }
+
+/* In posts the lede must stay readable before it lights up: muted gray, then white */
+.motion-ready .blog-article__lede .fill-word {
+  color: var(--color-text-muted);
+}
+
+.motion-ready .blog-article__lede .fill-word.is-on {
+  color: var(--color-text);
+}
