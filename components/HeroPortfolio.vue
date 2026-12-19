@@ -4,11 +4,11 @@
     <div class="hero__layer hero__glow" data-parallax="0.15" aria-hidden="true" />
     <!-- Layer 02 · grid -->
     <div class="hero__layer hero__grid bg-grid" data-parallax="0.3" aria-hidden="true" />
-    <!-- Layer 04 · media: geometric flakes falling at two depths -->
-    <div class="hero__layer" data-parallax="0.45" aria-hidden="true">
+    <!-- Layer 04 · media: flakes stand still and fall with the scroll, each depth at its own speed -->
+    <div class="hero__layer" data-parallax="0.5" aria-hidden="true">
       <span v-for="flake in farFlakes" :key="flake.id" class="flake" :style="flakeStyle(flake)" />
     </div>
-    <div class="hero__layer" data-parallax="0.8" aria-hidden="true">
+    <div class="hero__layer" data-parallax="0.9" aria-hidden="true">
       <span v-for="flake in nearFlakes" :key="flake.id" class="flake flake--near" :style="flakeStyle(flake)" />
     </div>
     <div class="hero__spot" aria-hidden="true" />
@@ -109,13 +109,12 @@ const marqueeItems = computed(() => {
 
 function flakeStyle(flake: Flake) {
   return {
-    /* Flakes stay on the portrait side, away from the text column */
-    left: `${52 + flake.left * 0.48}%`,
+    left: `${flake.left}%`,
+    top: `${flake.top}%`,
     width: `${flake.size}px`,
     height: `${Math.round(flake.size * 0.87)}px`,
-    animationDuration: `${flake.duration}s`,
-    animationDelay: `${flake.delay}s`,
-    '--flake-rotate': `${flake.rotate}deg`,
+    opacity: flake.opacity,
+    transform: `rotate(${flake.rotate}deg)`,
   }
 }
 </script>
@@ -153,26 +152,12 @@ function flakeStyle(flake: Flake) {
 
 .flake {
   position: absolute;
-  top: 0;
   background: linear-gradient(120deg, #4b5148, #d9e3d2 45%, #5d6658 60%, #c6d4bd);
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  opacity: 0.45;
-  animation: flake-fall linear infinite;
 }
 
 .flake--near {
-  opacity: 0.7;
   filter: drop-shadow(0 0 18px rgba(98, 186, 27, 0.35));
-}
-
-@keyframes flake-fall {
-  from {
-    transform: translate3d(0, -15vh, 0) rotate(var(--flake-rotate));
-  }
-
-  to {
-    transform: translate3d(-40px, 120vh, 0) rotate(calc(var(--flake-rotate) + 220deg));
-  }
 }
 
 /* Layer 01 · background: spotlight that follows the mouse */
@@ -366,10 +351,6 @@ function flakeStyle(flake: Flake) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .flake {
-    opacity: 0.25;
   }
 
   .portrait {

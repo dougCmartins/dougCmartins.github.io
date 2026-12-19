@@ -18,9 +18,9 @@ export type CounterTarget = {
 export type Flake = {
   id: number
   left: number
+  top: number
   size: number
-  delay: number
-  duration: number
+  opacity: number
   rotate: number
   depth: 'far' | 'near'
 }
@@ -93,9 +93,9 @@ export function buildFlakes(count: number, seed = 7): Flake[] {
     return {
       id,
       left: Math.round(random() * 1000) / 10,
-      size: Math.round(near ? 26 + random() * 30 : 8 + random() * 16),
-      delay: -Math.round(random() * 240) / 10,
-      duration: Math.round(near ? 16 + random() * 8 : 24 + random() * 12),
+      top: Math.round(random() * 1000) / 10,
+      size: Math.round(near ? 30 + random() * 40 : 10 + random() * 16),
+      opacity: Math.round((0.3 + random() * 0.6) * 100) / 100,
       rotate: Math.round(random() * 60),
       depth: near ? 'near' : 'far',
     }
