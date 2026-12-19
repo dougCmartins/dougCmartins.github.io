@@ -37,7 +37,7 @@ defineProps<{
 
 .stack-marquee__viewport {
   overflow: hidden;
-  padding: 18px 0;
+  padding: 14px 0;
   border-block: 1px solid var(--color-line);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -45,10 +45,10 @@ defineProps<{
 
 .stack-marquee__row {
   display: flex;
-  gap: 44px;
+  gap: 34px;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(28px, 4.2vw, 54px);
+  font-size: clamp(22px, 2.8vw, 36px);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
