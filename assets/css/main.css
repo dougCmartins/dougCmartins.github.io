@@ -541,6 +541,53 @@ button:focus-visible {
   cursor: default;
 }
 
+/*
+ * Pinned mode (mouse on a wide screen): the stage stays fixed while the page scroll
+ * moves the row sideways. The section height is set from the row width by
+ * useHorizontalPin; touch screens keep the free swipe above.
+ */
+.hscroll.is-pinned {
+  padding-top: 0;
+}
+
+.hscroll.is-pinned .hscroll__stage {
+  position: sticky;
+  top: var(--pin-top, 0px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  /* Room for the floating menu bar */
+  padding: 88px 0 16px;
+}
+
+.hscroll.is-pinned .hscroll__track {
+  padding-bottom: 8px;
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+
+/* Short laptop screens (1366×768 and alike): tighter cards so a whole card fits while pinned */
+@media (max-height: 800px) {
+  .hscroll.is-pinned .experience-card {
+    gap: 10px;
+    padding: 18px 20px;
+  }
+
+  .hscroll.is-pinned .experience-card__media {
+    aspect-ratio: auto;
+    height: 136px;
+  }
+
+  .hscroll.is-pinned .experience-card__media img {
+    object-position: center;
+  }
+
+  .hscroll.is-pinned .experience-card__body {
+    gap: 8px;
+  }
+}
+
 /* The intro opens the row, beside the first card */
 .hscroll__intro {
   flex: none;
