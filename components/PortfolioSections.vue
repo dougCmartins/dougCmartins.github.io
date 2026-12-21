@@ -176,9 +176,7 @@
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
       </filter>
     </svg>
-    <div class="blobs" aria-hidden="true">
-      <i v-for="blob in 5" :key="blob" :class="`blob blob--${blob}`" />
-    </div>
+    <ContactBlobs />
     <div class="content-width contact-inner reveal">
       <p class="code-label">
         <span class="code-label__mark">/*</span> {{ copy.contactSection.label }} <span class="code-label__mark">*/</span>

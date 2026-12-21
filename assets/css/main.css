@@ -920,36 +920,27 @@ button:focus-visible {
   z-index: 2;
 }
 
-/* Liquid blobs: CSS keyframes only, the goo filter merges them */
+/* Liquid blobs (ContactBlobs): one follows the pointer, the rest orbit; the goo filter merges them */
 .blobs {
   position: absolute;
   inset: 0;
-  opacity: 0.32;
+  opacity: 0;
   filter: url("#goo");
   pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.blobs.is-ready {
+  opacity: 0.55;
 }
 
 .blob {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 180px;
-  height: 180px;
+  top: 0;
+  left: 0;
   border-radius: 50%;
   background: var(--color-primary);
-  animation: blob-drift 18s ease-in-out infinite alternate;
-}
-
-.blob--1 { margin: -160px 0 0 -420px; }
-.blob--2 { width: 240px; height: 240px; margin: -40px 0 0 220px; animation-duration: 22s; animation-delay: -6s; }
-.blob--3 { width: 140px; height: 140px; margin: 80px 0 0 -260px; animation-duration: 16s; animation-delay: -3s; }
-.blob--4 { width: 200px; height: 200px; margin: -220px 0 0 120px; animation-duration: 24s; animation-delay: -9s; }
-.blob--5 { width: 120px; height: 120px; margin: 120px 0 0 360px; background: var(--color-primary-border); animation-duration: 20s; animation-delay: -12s; }
-
-@keyframes blob-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(120px, -60px, 0) scale(1.15); }
-  100% { transform: translate3d(-80px, 70px, 0) scale(0.9); }
+  will-change: transform;
 }
 
 .contact-inner {
