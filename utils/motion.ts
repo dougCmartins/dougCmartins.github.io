@@ -101,3 +101,18 @@ export function buildFlakes(count: number, seed = 7): Flake[] {
     }
   })
 }
+
+export type PageReadyHooks = {
+  hook: (name: 'page:finish' | 'page:transition:finish', callback: () => void) => unknown
+}
+
+/**
+ * Runs a task once the new page is in the DOM.
+ * With the out-in page transition, page:finish fires while the old page is still on screen,
+ * so the task also runs on page:transition:finish, after the new page has entered.
+ * page:finish stays as the fallback for navigations without a transition.
+ */
+export function onPageReady(hooks: PageReadyHooks, task: () => void): void {
+  hooks.hook('page:finish', task)
+  hooks.hook('page:transition:finish', task)
+}
