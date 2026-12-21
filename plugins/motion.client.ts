@@ -1,4 +1,4 @@
-import { clamp, formatCounter, parseCounter, viewProgress } from '~/utils/motion'
+import { clamp, formatCounter, onPageReady, parseCounter, viewProgress } from '~/utils/motion'
 
 /**
  * Scroll and pointer effects for the "6 layers" redesign.
@@ -211,10 +211,14 @@ export default defineNuxtPlugin((nuxtApp) => {
     return new Promise<void>(resolve => setTimeout(resolve, 320))
   })
 
-  nuxtApp.hook('page:finish', () => {
+  /* Rescan after every navigation, once the new page is really in the DOM. */
+  onPageReady(nuxtApp.hooks, () => {
     if (ready) {
       collect()
     }
+  })
+
+  nuxtApp.hook('page:finish', () => {
     if (wipe.classList.contains('is-covering')) {
       wipe.classList.replace('is-covering', 'is-leaving')
       setTimeout(() => wipe.classList.remove('is-leaving'), 520)

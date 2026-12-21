@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFlakes, clamp, formatCounter, parseCounter, splitText, splitWords, viewProgress } from '~/utils/motion'
+import { buildFlakes, clamp, formatCounter, onPageReady, parseCounter, splitText, splitWords, viewProgress } from '~/utils/motion'
 
 describe('clamp', () => {
   it('keeps the value inside the range', () => {
@@ -100,5 +100,23 @@ describe('buildFlakes', () => {
     expect(first).toEqual(second)
     expect(first).toHaveLength(count)
     expect(first.every(flake => flake.left >= 0 && flake.left <= 100)).toBe(true)
+  })
+})
+
+describe('onPageReady', () => {
+  it('runs the task again after the page transition, when the new page is in the DOM', () => {
+    // Arrange
+    const callbacks = new Map<string, () => void>()
+    const hooks = { hook: (name: string, callback: () => void) => callbacks.set(name, callback) }
+    const calls: string[] = []
+
+    // Act
+    onPageReady(hooks, () => calls.push('scan'))
+    callbacks.get('page:finish')?.()
+    callbacks.get('page:transition:finish')?.()
+
+    // Assert
+    expect([...callbacks.keys()]).toEqual(['page:finish', 'page:transition:finish'])
+    expect(calls).toEqual(['scan', 'scan'])
   })
 })
