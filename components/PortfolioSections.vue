@@ -24,47 +24,56 @@
     </div>
   </section>
 
-  <!-- Layer 05 · motion: horizontal scroll with tilt cards -->
-  <section id="experience" class="hscroll" aria-labelledby="experience-title">
-    <div class="content-width">
-      <SectionHeading
-        :label="copy.experience.label"
-        :title="copy.experience.title"
-        title-id="experience-title"
-      />
-    </div>
-    <div class="hscroll__frame">
-      <button
-        type="button"
-        class="hscroll__nav hscroll__nav--prev"
-        :aria-label="copy.experience.previous"
-        aria-controls="experience-track"
-        :disabled="atStart"
-        @click="scrollExperience(-1)"
-      >
-        <span aria-hidden="true">←</span>
-      </button>
-      <div id="experience-track" ref="experienceTrack" class="hscroll__track" @scroll.passive="updateEdges">
-        <p class="hscroll__intro lede">{{ copy.experience.intro.join(' ') }}</p>
-        <ExperienceCard
-          v-for="(job, index) in copy.experience.jobs"
-          :key="job.id"
-          :job="job"
-          :index="index"
-          :total="copy.experience.jobs.length"
-          :read-more="copy.experience.readMore"
+  <!-- Layer 05 · motion: pinned horizontal scroll with tilt cards (the page scroll moves the row) -->
+  <section
+    id="experience"
+    ref="experienceSection"
+    class="hscroll"
+    :class="{ 'is-pinned': pinned }"
+    :style="sectionHeight ? { height: `${sectionHeight}px`, '--pin-top': `${stickyTop}px` } : undefined"
+    aria-labelledby="experience-title"
+  >
+    <div ref="experienceStage" class="hscroll__stage">
+      <div class="content-width">
+        <SectionHeading
+          :label="copy.experience.label"
+          :title="copy.experience.title"
+          title-id="experience-title"
         />
       </div>
-      <button
-        type="button"
-        class="hscroll__nav hscroll__nav--next"
-        :aria-label="copy.experience.next"
-        aria-controls="experience-track"
-        :disabled="atEnd"
-        @click="scrollExperience(1)"
-      >
-        <span aria-hidden="true">→</span>
-      </button>
+      <div class="hscroll__frame">
+        <button
+          type="button"
+          class="hscroll__nav hscroll__nav--prev"
+          :aria-label="copy.experience.previous"
+          aria-controls="experience-track"
+          :disabled="atStart"
+          @click="scrollExperience(-1)"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <div id="experience-track" ref="experienceTrack" class="hscroll__track">
+          <p class="hscroll__intro lede">{{ copy.experience.intro.join(' ') }}</p>
+          <ExperienceCard
+            v-for="(job, index) in copy.experience.jobs"
+            :key="job.id"
+            :job="job"
+            :index="index"
+            :total="copy.experience.jobs.length"
+            :read-more="copy.experience.readMore"
+          />
+        </div>
+        <button
+          type="button"
+          class="hscroll__nav hscroll__nav--next"
+          :aria-label="copy.experience.next"
+          aria-controls="experience-track"
+          :disabled="atEnd"
+          @click="scrollExperience(1)"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -205,32 +214,12 @@ import { splitWords } from '~/utils/motion'
 
 const { copy } = usePortfolioLocale()
 
-/* Experience row: the side buttons move one card at a time */
+/* Experience row: pinned while the page scroll moves it sideways; the arrows move one card */
+const experienceSection = ref<HTMLElement | null>(null)
+const experienceStage = ref<HTMLElement | null>(null)
 const experienceTrack = ref<HTMLElement | null>(null)
-const atStart = ref(true)
-const atEnd = ref(false)
-
-function updateEdges() {
-  const track = experienceTrack.value
-  if (!track) {
-    return
-  }
-  atStart.value = track.scrollLeft <= 4
-  atEnd.value = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
-}
-
-function scrollExperience(direction: 1 | -1) {
-  const track = experienceTrack.value
-  const card = track?.querySelector<HTMLElement>('.experience-card')
-  if (!track || !card) {
-    return
-  }
-  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: reduce ? 'auto' : 'smooth' })
-}
-
-onMounted(updateEdges)
+const { pinned, atStart, atEnd, sectionHeight, stickyTop, step: scrollExperience }
+  = useHorizontalPin(experienceSection, experienceStage, experienceTrack)
 
 const fillWords = computed(() => splitWords(copy.value.about.paragraphs[0] ?? ''))
 const otherParagraphs = computed(() => copy.value.about.paragraphs.slice(1))
