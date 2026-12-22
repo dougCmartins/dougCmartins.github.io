@@ -1,0 +1,259 @@
+{
+  "slug": "metricas-de-vaidade",
+  "title": "Seu dashboard sobe e o seu produto não sai do lugar !!",
+  "excerpt": "Como separar métrica de vaidade de métrica acionável, e por que, com a IA entregando feature em horas, o gargalo virou saber o que medir.",
+  "date": "2026-12-22",
+  "readingMinutes": 3,
+  "tags": [
+    "GestaoDeProduto",
+    "Metricas",
+    "ProductManagement",
+    "Lean",
+    "EngenhariaDeSoftware",
+    "DesenvolvimentoDeSoftware",
+    "DataDriven"
+  ],
+  "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541110751609098240/",
+  "sections": [
+    {
+      "label": "Produto e negócio",
+      "heading": "Seu dashboard está subindo. Seu produto pode estar parado.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Com IA, entregar feature ficou barato. Você lança mais, o gráfico de usuários sobe e todo mundo comemora. Mas número total sempre sobe. A pergunta que importa é outra: o que você aprendeu com o que entregou?"
+        },
+        {
+          "type": "subheading",
+          "text": "O gráfico que vai para a reunião"
+        },
+        {
+          "type": "paragraph",
+          "text": "total de usuários cadastrados"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Mês",
+              "Total acumulado",
+              ""
+            ],
+            [
+              "set",
+              "1.200",
+              ""
+            ],
+            [
+              "out",
+              "2.300",
+              ""
+            ],
+            [
+              "nov",
+              "3.600",
+              ""
+            ],
+            [
+              "dez",
+              "5.000",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Leitura: parece um foguete. Só que total acumulado nunca cai, nem quando o produto piora."
+        },
+        {
+          "type": "note",
+          "text": "valores fictícios · ilustrativo"
+        }
+      ]
+    },
+    {
+      "label": "Vaidade × acionável",
+      "heading": "Métrica de vaidade te faz sentir bem. Métrica acionável te faz decidir.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quando o número sobe, cada área acha que foi ela. Quando cai, a culpa é do outro. Sem causa e efeito, ninguém aprende nada."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Em vez de",
+              "Meça",
+              "Por quê"
+            ],
+            [
+              "total de cadastros",
+              "% de cada coorte que volta na semana 2",
+              "mostra se o produto segura gente"
+            ],
+            [
+              "visitas no mês",
+              "conversão por origem do tráfego",
+              "diz o que trouxe resultado"
+            ],
+            [
+              "features entregues",
+              "uso da feature 30 dias depois",
+              "entrega não é valor"
+            ],
+            [
+              "linhas geradas pela IA",
+              "mudanças que chegaram e ficaram em produção",
+              "volume não é resultado"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "⚠️ Teste rápido: se o número só sabe subir, ele não serve para tomar decisão."
+        }
+      ]
+    },
+    {
+      "label": "Os 3 As de uma boa métrica",
+      "heading": "Antes de colocar no dashboard, passe pelos 3 As",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Acionável"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mostra causa e efeito. Você sabe o que fazer para repetir o resultado, ou para parar de fazer."
+        },
+        {
+          "type": "callout",
+          "text": "Pergunta: se cair 20% amanhã, o que eu mudo?"
+        },
+        {
+          "type": "subheading",
+          "text": "Acessível"
+        },
+        {
+          "type": "paragraph",
+          "text": "Qualquer pessoa do time entende. Unidade simples, sem planilha secreta nem debate sobre o que é uma \"visita\"."
+        },
+        {
+          "type": "callout",
+          "text": "Pergunta: o produto e o dev leem igual?"
+        },
+        {
+          "type": "subheading",
+          "text": "Auditável"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dá para voltar no dado bruto e conferir. Se ninguém confia no número, ele não muda decisão nenhuma."
+        },
+        {
+          "type": "callout",
+          "text": "Pergunta: consigo achar os usuários por trás desse número?"
+        },
+        {
+          "type": "callout",
+          "text": "⚠️ Trade-off: métrica boa dá trabalho. Precisa de evento bem nomeado, coorte e às vezes teste A/B. É o preço de saber o que está funcionando."
+        }
+      ]
+    },
+    {
+      "label": "Na prática · coorte",
+      "heading": "O mesmo produto, olhado por coorte",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Quem chegou em cada mês, voltou?"
+        },
+        {
+          "type": "note",
+          "text": "% que ainda usa na semana 4"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Coorte",
+              "Usuários novos",
+              "Ativos na sem. 4"
+            ],
+            [
+              "set",
+              "1.200",
+              "22%"
+            ],
+            [
+              "out",
+              "1.100",
+              "21%"
+            ],
+            [
+              "nov",
+              "1.300",
+              "20%"
+            ],
+            [
+              "dez",
+              "1.400",
+              "19%"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "valores fictícios · os mesmos dados do slide 1"
+        },
+        {
+          "type": "callout",
+          "text": "Leitura: o total dobrou, mas cada turma nova fica menos que a anterior. As features dos últimos meses não melhoraram nada."
+        },
+        {
+          "type": "subheading",
+          "text": "Planeje de trás para frente"
+        },
+        {
+          "type": "note",
+          "text": "o ciclo é construir → medir → aprender. o plano é o inverso"
+        },
+        {
+          "type": "flow",
+          "steps": [
+            "1. Aprender (que hipótese testo?)",
+            "2. Medir (que número prova?)",
+            "3. Construir (o mínimo para medir)"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hoje a IA encurta o \"construir\" para horas. O gargalo virou saber o que medir e ter coragem de olhar o resultado."
+        },
+        {
+          "type": "callout",
+          "text": "Na prática: toda feature nova nasce com a pergunta \"que número vai mudar, e quanto?\" escrita no card."
+        }
+      ]
+    },
+    {
+      "label": "Conclusão",
+      "heading": "Entregar rápido ficou fácil. Aprender rápido continua sendo o trabalho.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Se o número só sobe, ele não está medindo o seu produto. Está medindo o calendário.Para ir mais fundo: A Startup Enxuta (cap. 7, Medir)"
+        },
+        {
+          "type": "subheading",
+          "text": "E no seu time?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Qual métrica do dashboard de vocês nunca muda uma decisão? Me conta nos comentários."
+        }
+      ]
+    }
+  ]
+}
