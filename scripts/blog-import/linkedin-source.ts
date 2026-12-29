@@ -26,19 +26,29 @@ function cleanText(value: string): string {
   return value.replace(/\s+/g, ' ').trim()
 }
 
-/** Element text with a space between sibling elements that have no whitespace between them. */
+const NO_SPACE_BEFORE = /^[,.;:!?)\]}%]/
+const NO_SPACE_AFTER = /[([{]$/
+
+/** True when two text pieces that touch without whitespace would read as one glued word. */
+function needsSpace(before: string, after: string): boolean {
+  return /\S$/.test(before) && /^\S/.test(after) && !NO_SPACE_BEFORE.test(after) && !NO_SPACE_AFTER.test(before)
+}
+
+/**
+ * Element text with a space wherever an element touches its neighbour with no whitespace between them.
+ * Slides lay such parts out as separate lines with CSS (display:block), so the HTML has no space there.
+ */
 function spacedText(element: HTMLElement): string {
+  let text = ''
   let previousWasElement = false
-  return element.childNodes.map((node) => {
-    if (!isElement(node)) {
-      previousWasElement = false
-      return node.text
-    }
-    const text = spacedText(node)
-    const separator = previousWasElement ? ' ' : ''
-    previousWasElement = true
-    return separator + text
-  }).join('')
+  for (const node of element.childNodes) {
+    const nodeIsElement = isElement(node)
+    const piece = nodeIsElement ? spacedText(node) : node.text
+    const touchesElement = nodeIsElement || previousWasElement
+    text += touchesElement && needsSpace(text, piece) ? ` ${piece}` : piece
+    previousWasElement = nodeIsElement
+  }
+  return text
 }
 
 function toIsoDate(value: string): string {
@@ -145,9 +155,9 @@ function collectBlocks(element: HTMLElement, section: BlogSection): void {
     else if (tag === 'h3' || tag === 'h4') section.blocks.push({ type: 'subheading', text })
     else if (tag === 'p') section.blocks.push({ type: 'paragraph', text })
     else if (tag === 'pre') section.blocks.push({ type: 'code', text: child.text.replace(/^\n+|\s+$/g, '') })
-    else if (tag === 'ul' || tag === 'ol') section.blocks.push({ type: 'list', items: child.querySelectorAll('li').map(item => cleanText(item.text)) })
+    else if (tag === 'ul' || tag === 'ol') section.blocks.push({ type: 'list', items: child.querySelectorAll('li').map(item => cleanText(spacedText(item))) })
     else if (tag === 'table') {
-      section.blocks.push({ type: 'table', rows: child.querySelectorAll('tr').map(row => row.querySelectorAll('th, td').map(cell => cleanText(cell.text))) })
+      section.blocks.push({ type: 'table', rows: child.querySelectorAll('tr').map(row => row.querySelectorAll('th, td').map(cell => cleanText(spacedText(cell)))) })
     }
     else if (hasClass(child, CALLOUT_CLASSES)) section.blocks.push({ type: 'callout', text })
     else if (hasClass(child, ['formula'])) section.blocks.push({ type: 'code', text })
