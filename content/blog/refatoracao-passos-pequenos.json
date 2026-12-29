@@ -33,11 +33,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Reestruturação big bang1 PR com 40 arquivos, dias com build vermelho, merge com medo."
+          "text": "Reestruturação big bang 1 PR com 40 arquivos, dias com build vermelho, merge com medo."
         },
         {
           "type": "paragraph",
-          "text": "Refatoração20 passos de minutos, teste verde entre cada um, pode parar no meio."
+          "text": "Refatoração 20 passos de minutos, teste verde entre cada um, pode parar no meio."
         },
         {
           "type": "callout",
@@ -175,7 +175,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Quanto mais código entra por dia, mais importante fica o hábito de deixá-lo fácil de mudar, um passo pequeno de cada vez.Para ir mais fundo: Refatoração, cap. 2 (Princípios da refatoração)"
+          "text": "Quanto mais código entra por dia, mais importante fica o hábito de deixá-lo fácil de mudar, um passo pequeno de cada vez. Para ir mais fundo: Refatoração, cap. 2 (Princípios da refatoração)"
         },
         {
           "type": "subheading",
