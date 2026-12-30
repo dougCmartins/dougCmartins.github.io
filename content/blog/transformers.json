@@ -112,7 +112,7 @@
         },
         {
           "type": "code",
-          "text": "Attention = softmax(Q·Kᵀ / √d) · V"
+          "text": "Attention = softmax (Q·Kᵀ / √d) · V"
         },
         {
           "type": "paragraph",
