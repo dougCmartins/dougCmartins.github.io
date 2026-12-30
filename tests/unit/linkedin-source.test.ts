@@ -182,6 +182,42 @@ describe('extractSections spacing', () => {
     // Assert
     expect(section.blocks).toEqual([{ type: 'paragraph', text: 'Buscar · arquivos modelo leve' }])
   })
+
+  it('separates a bold label from the text that follows it without whitespace', () => {
+    // Arrange
+    const html = '<body><section class="slide"><h2>T</h2><div class="ba"><div class="x"><b>Big bang</b>1 PR com 40 arquivos.</div><div class="ok"><b>Refatoração</b>20 passos de minutos.</div></div></section></body>'
+
+    // Act
+    const [section] = extractSections(html)
+
+    // Assert
+    expect(section.blocks).toEqual([
+      { type: 'paragraph', text: 'Big bang 1 PR com 40 arquivos.' },
+      { type: 'paragraph', text: 'Refatoração 20 passos de minutos.' },
+    ])
+  })
+
+  it('separates a sentence from a small note that follows it without whitespace', () => {
+    // Arrange
+    const html = '<body><section class="slide"><h2>T</h2><div class="quote">Um passo de cada vez.<small>Para ir mais fundo: Refatoração, cap. 2 (Princípios)</small></div></section></body>'
+
+    // Act
+    const [section] = extractSections(html)
+
+    // Assert
+    expect(section.blocks).toEqual([{ type: 'paragraph', text: 'Um passo de cada vez. Para ir mais fundo: Refatoração, cap. 2 (Princípios)' }])
+  })
+
+  it('does not add a space before punctuation or inside parentheses around inline elements', () => {
+    // Arrange
+    const html = '<body><section class="slide"><h2>T</h2><p>Use <b>testes</b>, (<em>sempre</em>) e <code>commit</code>.</p></section></body>'
+
+    // Act
+    const [section] = extractSections(html)
+
+    // Assert
+    expect(section.blocks).toEqual([{ type: 'paragraph', text: 'Use testes, (sempre) e commit.' }])
+  })
 })
 
 describe('buildPost', () => {
