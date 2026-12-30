@@ -1,0 +1,191 @@
+{
+  "slug": "refatoracao-passos-pequenos",
+  "title": "Refatorar não é reescrever !!",
+  "excerpt": "Como refatorar em passos pequenos, sem misturar com feature nova, mantém o código fácil de mudar agora que a IA despeja código no projeto todo dia.",
+  "date": "2026-12-29",
+  "readingMinutes": 3,
+  "tags": [
+    "Refatoracao",
+    "CodigoLimpo",
+    "EngenhariaDeSoftware",
+    "DesenvolvimentoDeSoftware",
+    "BoasPraticas",
+    "Testes",
+    "Programacao"
+  ],
+  "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543647605210251264/",
+  "sections": [
+    {
+      "label": "Vivência de programador",
+      "heading": "Se o código ficou três dias quebrado, não foi refatoração.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Refatorar é mudar a estrutura do código sem mudar o que ele faz para quem usa. Em passos tão pequenos que você pode parar a qualquer momento e tudo continua funcionando."
+        },
+        {
+          "type": "subheading",
+          "text": "Duas formas de \"melhorar o código\""
+        },
+        {
+          "type": "paragraph",
+          "text": "a diferença está no tamanho do passo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Reestruturação big bang 1 PR com 40 arquivos, dias com build vermelho, merge com medo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Refatoração 20 passos de minutos, teste verde entre cada um, pode parar no meio."
+        },
+        {
+          "type": "callout",
+          "text": "Paradoxo: o passo minúsculo parece lento, mas é o mais rápido. Você quase não gasta tempo depurando."
+        }
+      ]
+    },
+    {
+      "label": "Os dois chapéus",
+      "heading": "Ou você acrescenta funcionalidade, ou você refatora. Nunca os dois juntos.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Chapéu de funcionalidade"
+        },
+        {
+          "type": "paragraph",
+          "text": "Você adiciona comportamento novo. Escreve teste novo e faz ele passar. Não mexe na estrutura do que já existe."
+        },
+        {
+          "type": "paragraph",
+          "text": "+ test(\"aplica cupom de frete\") + function aplicarCupomFrete()"
+        },
+        {
+          "type": "subheading",
+          "text": "Chapéu de refatoração"
+        },
+        {
+          "type": "paragraph",
+          "text": "Você só reorganiza. Nenhum teste novo, nenhum comportamento novo. Se os testes quebrarem, o passo foi grande demais."
+        },
+        {
+          "type": "paragraph",
+          "text": "- function calc(p, t, c) + function calcularTotal(pedido, frete, cupom)"
+        },
+        {
+          "type": "callout",
+          "text": "⚠️ Com IA isso piora: \"adiciona o cupom e aproveita para melhorar o código\" gera um diff onde ninguém sabe o que mudou de comportamento. Um pedido por chapéu, um commit por chapéu."
+        }
+      ]
+    },
+    {
+      "label": "Quando refatorar",
+      "heading": "Refatoração não entra no cronograma. Entra no fluxo.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Regra dos três"
+        },
+        {
+          "type": "paragraph",
+          "text": "Na primeira vez, faça. Na segunda, torça o nariz para a duplicação. Na terceira, refatore."
+        },
+        {
+          "type": "note",
+          "text": "3ª cópia = hora de extrair"
+        },
+        {
+          "type": "subheading",
+          "text": "Preparatória"
+        },
+        {
+          "type": "paragraph",
+          "text": "Antes da feature nova: deixe a mudança fácil, depois faça a mudança fácil. Melhor hora de todas."
+        },
+        {
+          "type": "note",
+          "text": "parametrizar > copiar e colar"
+        },
+        {
+          "type": "subheading",
+          "text": "Para entender"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teve que pensar para entender? Renomeie, quebre a função. Passe o que está na sua cabeça para o código."
+        },
+        {
+          "type": "note",
+          "text": "o próximo leitor agradece"
+        },
+        {
+          "type": "subheading",
+          "text": "Acampamento"
+        },
+        {
+          "type": "paragraph",
+          "text": "Deixe o código um pouco melhor do que encontrou. Coisa grande vira anotação, não desvio da tarefa."
+        },
+        {
+          "type": "note",
+          "text": "pequeno agora, grande depois"
+        },
+        {
+          "type": "callout",
+          "text": "Detalhe que pouca gente percebe: código bom também precisa de refatoração. A decisão certa para as features de ontem pode não ser a certa para as de hoje."
+        }
+      ]
+    },
+    {
+      "label": "Sem bala de prata",
+      "heading": "Refatorar com IA funciona. Com regras.",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "Faça"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Testes verdes antes de começar. Sem teste não é refatoração, é aposta.",
+            "Peça uma refatoração com nome por vez: extrair função, renomear, mover.",
+            "Rode os testes e faça commit a cada passo. O histórico vira rede de segurança.",
+            "Revise o diff como revisaria o de um colega. Rápido não é o mesmo que certo."
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Evite"
+        },
+        {
+          "type": "list",
+          "items": [
+            "\"Sprint de refatoração\" de semanas. Isso costuma ser reestruturação disfarçada.",
+            "Corrigir bug no meio da refatoração. Anote e troque de chapéu depois.",
+            "Pedir para a IA \"limpar o módulo todo\" de uma vez. Diff grande esconde mudança de comportamento.",
+            "Achar que vai ficar mais rápido. Pode ficar mais lento. Meça antes de otimizar."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conclusão",
+      "heading": "A IA escreve código rápido. Quem mantém ele vivo é você.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Quanto mais código entra por dia, mais importante fica o hábito de deixá-lo fácil de mudar, um passo pequeno de cada vez. Para ir mais fundo: Refatoração, cap. 2 (Princípios da refatoração)"
+        },
+        {
+          "type": "subheading",
+          "text": "E no seu time?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Vocês refatoram no dia a dia ou esperam o código virar legado? Me conta nos comentários."
+        }
+      ]
+    }
+  ]
+}
