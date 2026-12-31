@@ -218,6 +218,20 @@ describe('extractSections spacing', () => {
     // Assert
     expect(section.blocks).toEqual([{ type: 'paragraph', text: 'Use testes, (sempre) e commit.' }])
   })
+
+  it('keeps formula characters exactly as written, without spaces between styled parts', () => {
+    // Arrange
+    const html = '<body><section class="slide"><h2>T</h2><div class="formula">Attention = softmax<span>(Q·Kᵀ / √d)</span> · V</div><div class="formula">d(A,B) = √<span>Σ</span> (Aᵢ − Bᵢ)²</div></section></body>'
+
+    // Act
+    const [section] = extractSections(html)
+
+    // Assert
+    expect(section.blocks).toEqual([
+      { type: 'code', text: 'Attention = softmax(Q·Kᵀ / √d) · V' },
+      { type: 'code', text: 'd(A,B) = √Σ (Aᵢ − Bᵢ)²' },
+    ])
+  })
 })
 
 describe('buildPost', () => {

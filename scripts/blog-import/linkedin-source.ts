@@ -160,7 +160,7 @@ function collectBlocks(element: HTMLElement, section: BlogSection): void {
       section.blocks.push({ type: 'table', rows: child.querySelectorAll('tr').map(row => row.querySelectorAll('th, td').map(cell => cleanText(spacedText(cell)))) })
     }
     else if (hasClass(child, CALLOUT_CLASSES)) section.blocks.push({ type: 'callout', text })
-    else if (hasClass(child, ['formula'])) section.blocks.push({ type: 'code', text })
+    else if (hasClass(child, ['formula'])) section.blocks.push({ type: 'code', text: cleanText(child.text) })
     else if (hasClass(child, NOTE_CLASSES)) section.blocks.push({ type: 'note', text })
     else if (hasClass(child, ['tok'])) section.blocks.push({ type: 'note', text: child.querySelectorAll('span').map(span => span.text.trim()).join(' | ') })
     else if (hasClass(child, ['wf'])) pushFlow(section.blocks, child.childNodes.filter(isElement).filter(step => step.tagName === 'DIV').map(flowStep))
