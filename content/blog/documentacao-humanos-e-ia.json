@@ -92,11 +92,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Antes\"Notas sobre a fila\""
+          "text": "Antes \"Notas sobre a fila\""
         },
         {
           "type": "paragraph",
-          "text": "Depois\"Pedidos vão para uma fila para o checkout não travar no pico\""
+          "text": "Depois \"Pedidos vão para uma fila para o checkout não travar no pico\""
         },
         {
           "type": "callout",
